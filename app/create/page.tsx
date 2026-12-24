@@ -9,6 +9,7 @@ import {
   Award, User, ChevronDown, Check, ArrowRight, Zap, Info, X
 } from 'lucide-react';
 import { useFitPrint } from '@/lib/context';
+import PageHeader from '@/components/PageHeader';
 
 // ── MEASUREMENT DATA & VISUAL GUIDES ─────────────────────────────────────
 interface MeasureGuideData {
@@ -206,7 +207,7 @@ function MeasureInput({
 // ── AI SCAN COMPUTER VISION BACKGROUND VISUAL ────────────────────────────
 function AIScanVisual() {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-3xl">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-[20px]">
       <svg className="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="cv-grid-pattern" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -436,9 +437,7 @@ export default function CreateFitPrintPage() {
   const u = measureUnit;
 
   return (
-    <div className="min-h-screen pt-28 pb-24 px-6 relative overflow-hidden bg-[#12141C] text-[#F6F4EE]">
-      {/* Ambient soft glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-[#FF6B35]/5 blur-[220px] pointer-events-none" />
+    <div className="page-shell">
 
       {/* ── AI ANALYSIS CINEMATIC OVERLAY ─────────────────────────────────── */}
       <AnimatePresence>
@@ -452,7 +451,7 @@ export default function CreateFitPrintPage() {
             <div className="relative w-32 h-32 mb-10 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border border-[#7C9BFF]/20 animate-ping" />
               <div className="absolute inset-3 rounded-full border border-[#7C9BFF]/30 animate-spin" style={{ animationDuration: '3s' }} />
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#7C9BFF] to-[#2F5BFF] flex items-center justify-center shadow-[0_0_40px_rgba(47,91,255,0.35)]">
+              <div className="w-20 h-20 rounded-[20px] bg-[#7C9BFF] flex items-center justify-center shadow-[0_0_40px_rgba(47,91,255,0.35)]">
                 <Cpu className="w-9 h-9 text-[#12141C] animate-pulse" />
               </div>
             </div>
@@ -461,7 +460,7 @@ export default function CreateFitPrintPage() {
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#191C27] border border-[#7C9BFF]/40 text-[#7C9BFF] text-[10px] font-mono font-bold uppercase tracking-widest">
                 <Activity className="w-3 h-3 animate-spin" /> FitPrint AI Engine
               </div>
-              <h2 className="font-display font-black text-2xl md:text-3xl text-[#F6F4EE] uppercase">
+              <h2 className="font-display font-bold text-2xl md:text-3xl text-[#F6F4EE] uppercase">
                 {analysisStep === 1 && 'Analyzing measurements…'}
                 {analysisStep === 2 && 'Computing proportion ratios…'}
                 {analysisStep === 3 && 'Detecting body profile…'}
@@ -477,25 +476,10 @@ export default function CreateFitPrintPage() {
         )}
       </AnimatePresence>
 
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="page-wrap relative z-10">
 
         {/* ── PAGE TITLE & INTRO ───────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FF6B35]/30 bg-[#191C27] text-[#FF6B35] text-[10px] font-mono font-bold tracking-widest uppercase mb-5">
-            <Zap className="w-3.5 h-3.5" /> Universal Fit Intelligence
-          </div>
-          <h1 className="font-display font-black text-5xl sm:text-6xl text-[#F6F4EE] mb-3 tracking-tight uppercase">
-            CREATE YOUR <span className="gradient-text">FITPRINT</span>
-          </h1>
-          <p className="text-[#A8ABB5] text-base max-w-lg mx-auto leading-relaxed">
-            Choose your method. Live AI scan or manual measurements. Both deliver identical precision sizing intelligence.
-          </p>
-        </motion.div>
+        <PageHeader eyebrow="Create" title="Create your" highlight="FitPrint." sub="Choose how to start: a guided camera scan, or manual measurements. Both build the same profile." />
 
         {/* ── METHOD SELECTION CARDS (AI VS MANUAL) ────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -504,10 +488,10 @@ export default function CreateFitPrintPage() {
           <button
             type="button"
             onClick={() => setActiveMethod('ai')}
-            className={`relative p-7 sm:p-9 rounded-3xl border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between overflow-hidden min-h-[320px] ${
+            className={`relative p-7 sm:p-9 rounded-[20px] border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between overflow-hidden min-h-[320px] ${
               activeMethod === 'ai'
-                ? 'bg-[#0F1A1E] border-[#7C9BFF] shadow-[0_0_50px_rgba(47,91,255,0.18)] scale-[1.01]'
-                : 'bg-[#0D1518] border-[rgba(47,91,255,0.15)] hover:border-[#7C9BFF]/40 hover:scale-[1.005]'
+                ? 'bg-[#1D202C] border-[#7C9BFF] shadow-[0_0_50px_rgba(47,91,255,0.18)] scale-[1.01]'
+                : 'bg-[#191C27] border-[rgba(47,91,255,0.15)] hover:border-[#7C9BFF]/40 hover:scale-[1.005]'
             }`}
           >
             <AIScanVisual />
@@ -524,21 +508,21 @@ export default function CreateFitPrintPage() {
                 <div className="w-10 h-10 rounded-2xl bg-[#7C9BFF]/15 border border-[#7C9BFF]/30 flex items-center justify-center flex-shrink-0">
                   <Camera className="w-5 h-5 text-[#7C9BFF]" />
                 </div>
-                <h2 className="font-display font-black text-2xl sm:text-3xl text-[#F6F4EE] uppercase tracking-tight">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F6F4EE] uppercase tracking-tight">
                   AI LIVE SCAN
                 </h2>
               </div>
-              <p className="text-[#8FA8B0] text-sm leading-relaxed mb-5 max-w-xs">
+              <p className="text-[#A8ABB5] text-sm leading-relaxed mb-5 max-w-xs">
                 Guided camera scan. AI detects your body proportions in real time and builds your FitPrint automatically.
               </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0A1215] border border-[#7C9BFF]/18 text-[10px] font-mono text-[#7C9BFF]/80">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12141C] border border-[#7C9BFF]/18 text-[10px] font-mono text-[#7C9BFF]/80">
                 <Lock className="w-3 h-3" /> 100% Private · Client Side Only
               </div>
             </div>
             <div className="relative z-10 mt-6">
               <div className={`w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-300 ${
                 activeMethod === 'ai'
-                  ? 'bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_20px_rgba(47,91,255,0.3)]'
+                  ? 'bg-[#7C9BFF] text-[#12141C] shadow-[0_0_20px_rgba(47,91,255,0.3)]'
                   : 'bg-[#7C9BFF]/10 text-[#7C9BFF] border border-[#7C9BFF]/30 hover:bg-[#7C9BFF]/20'
               }`}>
                 START LIVE SCAN <ArrowRight className="w-3.5 h-3.5" />
@@ -550,10 +534,10 @@ export default function CreateFitPrintPage() {
           <button
             type="button"
             onClick={() => setActiveMethod('manual')}
-            className={`relative p-7 sm:p-9 rounded-3xl border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[320px] ${
+            className={`relative p-7 sm:p-9 rounded-[20px] border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[320px] ${
               activeMethod === 'manual'
                 ? 'bg-[#161923] border-[#FF6B35] shadow-[0_0_50px_rgba(255,107,53,0.18)] scale-[1.01]'
-                : 'bg-[#161210] border-[rgba(255,107,53,0.2)] hover:border-[#FF6B35]/50 hover:scale-[1.005]'
+                : 'bg-[#191C27] border-[rgba(255,107,53,0.2)] hover:border-[#FF6B35]/50 hover:scale-[1.005]'
             }`}
           >
             <div>
@@ -565,7 +549,7 @@ export default function CreateFitPrintPage() {
                 <div className="w-10 h-10 rounded-2xl bg-[#FF6B35]/15 border border-[#FF6B35]/30 flex items-center justify-center flex-shrink-0">
                   <Ruler className="w-5 h-5 text-[#FF6B35]" />
                 </div>
-                <h2 className="font-display font-black text-2xl sm:text-3xl text-[#F6F4EE] uppercase tracking-tight">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F6F4EE] uppercase tracking-tight">
                   CREATE MANUALLY
                 </h2>
               </div>
@@ -586,7 +570,7 @@ export default function CreateFitPrintPage() {
             <div className="mt-6">
               <div className={`w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-300 ${
                 activeMethod === 'manual'
-                  ? 'bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] text-[#12141C] shadow-[0_0_20px_rgba(255,107,53,0.3)]'
+                  ? 'bg-[#FF6B35] text-[#12141C] shadow-[0_0_20px_rgba(255,107,53,0.3)]'
                   : 'bg-[#FF6B35]/10 text-[#FF6B35] border border-[#FF6B35]/30 hover:bg-[#FF6B35]/20'
               }`}>
                 ENTER MEASUREMENTS <ArrowRight className="w-3.5 h-3.5" />
@@ -606,7 +590,7 @@ export default function CreateFitPrintPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="rounded-3xl p-8 md:p-12 bg-[#0F1A1E] border border-[#7C9BFF]/30 shadow-2xl mb-12 relative overflow-hidden"
+              className="rounded-[20px] p-8 md:p-12 bg-[#1D202C] border border-[#7C9BFF]/30 shadow-none mb-12 relative overflow-hidden"
             >
               <AIScanVisual />
               <div className="relative z-10">
@@ -618,10 +602,10 @@ export default function CreateFitPrintPage() {
                     ⚡ Secure · Client Side
                   </span>
                 </div>
-                <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F6F4EE] mb-4 uppercase">
+                <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#F6F4EE] mb-4 uppercase">
                   🤖 AI LIVE BODY SCAN
                 </h2>
-                <p className="text-[#8FA8B0] text-base leading-relaxed mb-8 max-w-xl">
+                <p className="text-[#A8ABB5] text-base leading-relaxed mb-8 max-w-xl">
                   Use your camera for a guided AI powered body scan. Our computer vision system analyzes your proportions in real time and generates your personalized FitPrint.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
@@ -631,7 +615,7 @@ export default function CreateFitPrintPage() {
                     'Real time body proportion analysis',
                     'Smart fit recommendations across brands',
                   ].map(pt => (
-                    <div key={pt} className="flex items-center gap-3 p-4 rounded-xl bg-[#0A1215] border border-[#7C9BFF]/15">
+                    <div key={pt} className="flex items-center gap-3 p-4 rounded-xl bg-[#12141C] border border-[#7C9BFF]/15">
                       <div className="w-5 h-5 rounded-full bg-[#7C9BFF]/20 border border-[#7C9BFF]/40 flex items-center justify-center flex-shrink-0">
                         <Check className="w-3 h-3 text-[#7C9BFF]" />
                       </div>
@@ -641,7 +625,7 @@ export default function CreateFitPrintPage() {
                 </div>
                 <Link
                   href="/ai-analysis"
-                  className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-sm font-bold uppercase tracking-wider bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_30px_rgba(47,91,255,0.25)] hover:shadow-[0_0_50px_rgba(47,91,255,0.4)] hover:scale-[1.02] transition-all"
+                  className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-sm font-bold uppercase tracking-wider bg-[#7C9BFF] text-[#12141C] shadow-[0_0_30px_rgba(47,91,255,0.25)] hover:shadow-[0_0_50px_rgba(47,91,255,0.4)] hover:scale-[1.02] transition-all"
                 >
                   START LIVE SCAN <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -657,19 +641,19 @@ export default function CreateFitPrintPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="rounded-3xl bg-[#161923] border border-[#FF6B35]/30 shadow-2xl mb-12 overflow-hidden"
+              className="rounded-[20px] bg-[#161923] border border-[#FF6B35]/30 shadow-none mb-12 overflow-hidden"
             >
               {detectedProfile ? (
                 /* ── DETECTION RESULT CARD ────────────────────────────────── */
                 <div className="p-8 md:p-12 space-y-8 text-center">
-                  <div className="w-20 h-20 rounded-3xl bg-[#FF6B35]/20 border border-[#FF6B35] flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(255,107,53,0.3)]">
+                  <div className="w-20 h-20 rounded-[20px] bg-[#FF6B35]/20 border border-[#FF6B35] flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(255,107,53,0.3)]">
                     <Award className="w-10 h-10 text-[#FF6B35]" />
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-[#FF6B35] font-bold uppercase tracking-widest">
                       🤖 AI Ratio Analysis Complete · {gender.toUpperCase()} Sizing System
                     </span>
-                    <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F6F4EE] uppercase mt-2">
+                    <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#F6F4EE] uppercase mt-2">
                       {detectedProfile.profileName}
                     </h2>
                     <p className="text-xs text-[#A8ABB5] max-w-md mx-auto mt-2">
@@ -700,7 +684,7 @@ export default function CreateFitPrintPage() {
                     <button
                       type="button"
                       onClick={() => router.push('/dashboard')}
-                      className="btn-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl cursor-pointer"
+                      className="btn-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-none cursor-pointer"
                     >
                       GO TO DASHBOARD →
                     </button>
@@ -763,7 +747,7 @@ export default function CreateFitPrintPage() {
                     {/* ── STEP 1: SELECT SIZING PROFILE (2 CARDS ONLY) ──────── */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
+                        <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-bold text-[#FF6B35]">
                           1
                         </div>
                         <div>
@@ -782,7 +766,7 @@ export default function CreateFitPrintPage() {
                           onClick={() => setGender('male')}
                           className={`group relative p-7 rounded-2xl border text-center transition-all duration-300 cursor-pointer overflow-hidden ${
                             gender === 'male'
-                              ? 'bg-gradient-to-b from-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
+                              ? 'bg-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
                               : 'bg-[#12141C] border-[rgba(255,107,53,0.18)] hover:border-[#FF6B35]/50 hover:bg-[#161923]'
                           }`}
                         >
@@ -800,7 +784,7 @@ export default function CreateFitPrintPage() {
                             <User className="w-7 h-7" />
                           </div>
 
-                          <div className={`font-display font-black text-lg uppercase tracking-wider mb-1 ${
+                          <div className={`font-display font-bold text-lg uppercase tracking-wider mb-1 ${
                             gender === 'male' ? 'text-[#F6F4EE]' : 'text-[#F6F4EE]'
                           }`}>
                             MALE
@@ -819,7 +803,7 @@ export default function CreateFitPrintPage() {
                           onClick={() => setGender('female')}
                           className={`group relative p-7 rounded-2xl border text-center transition-all duration-300 cursor-pointer overflow-hidden ${
                             gender === 'female'
-                              ? 'bg-gradient-to-b from-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
+                              ? 'bg-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
                               : 'bg-[#12141C] border-[rgba(255,107,53,0.18)] hover:border-[#FF6B35]/50 hover:bg-[#161923]'
                           }`}
                         >
@@ -840,7 +824,7 @@ export default function CreateFitPrintPage() {
                             </svg>
                           </div>
 
-                          <div className={`font-display font-black text-lg uppercase tracking-wider mb-1 ${
+                          <div className={`font-display font-bold text-lg uppercase tracking-wider mb-1 ${
                             gender === 'female' ? 'text-[#F6F4EE]' : 'text-[#F6F4EE]'
                           }`}>
                             FEMALE
@@ -862,7 +846,7 @@ export default function CreateFitPrintPage() {
                       {/* ── STEP 2: FRAME & WEIGHT ──────────────────────────── */}
                       <div className="space-y-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
+                          <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-bold text-[#FF6B35]">
                             2
                           </div>
                           <h3 className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
@@ -973,7 +957,7 @@ export default function CreateFitPrintPage() {
                       <div className="space-y-5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
+                            <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-bold text-[#FF6B35]">
                               3
                             </div>
                             <h3 className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
@@ -1145,7 +1129,7 @@ export default function CreateFitPrintPage() {
                       {/* ── SUBMIT CTA BUTTON ─────────────────────────────── */}
                       <button
                         type="submit"
-                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] text-[#12141C] shadow-[0_0_30px_rgba(255,107,53,0.25)] hover:shadow-[0_0_50px_rgba(255,107,53,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
+                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-[#FF6B35] text-[#12141C] shadow-[0_0_30px_rgba(255,107,53,0.25)] hover:shadow-[0_0_50px_rgba(255,107,53,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
                       >
                         <Cpu className="w-4 h-4" />
                         ANALYZE MEASUREMENTS & DETECT BODY PROFILE
@@ -1162,7 +1146,7 @@ export default function CreateFitPrintPage() {
         </AnimatePresence>
 
         {/* ── UPSELL BANNER: AI LIVE SCAN ALTERNATIVE ──────────────────────── */}
-        <div className="rounded-3xl p-7 md:p-9 bg-[#161923] border border-[rgba(255,107,53,0.18)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
+        <div className="rounded-[20px] p-7 md:p-9 bg-[#161923] border border-[rgba(255,107,53,0.18)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
           <div className="space-y-1.5 max-w-lg">
             <div className="text-[10px] font-mono font-bold text-[#7C9BFF] uppercase tracking-wider">
               Do Not Know Your Exact Measurements?
@@ -1183,11 +1167,11 @@ export default function CreateFitPrintPage() {
         </div>
 
         {/* ── FITPRINT SUMMARY PREVIEW ────────────────────────────────────── */}
-        <div className="rounded-3xl p-8 bg-[#161923] border border-[rgba(255,107,53,0.18)] text-center space-y-6">
+        <div className="rounded-[20px] p-8 bg-[#161923] border border-[rgba(255,107,53,0.18)] text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141C] border border-[#FF6B35]/25 text-[#FF6B35] text-[10px] font-mono font-bold uppercase">
             Summary Preview
           </div>
-          <h3 className="font-display font-black text-2xl text-[#F6F4EE] uppercase">
+          <h3 className="font-display font-bold text-2xl text-[#F6F4EE] uppercase">
             Your FitPrint Will Include
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">

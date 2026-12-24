@@ -236,12 +236,12 @@ export default function FitAiAssistant() {
         <button
           type="button"
           onClick={() => setIsOpen(v => !v)}
-          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] border border-[#FF6B35]"
+          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-none transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-[#FF6B35] border border-[#FF6B35]"
         >
           <div className="relative w-5 h-5 flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-[#12141C]" />
           </div>
-          <span className="font-display font-black text-[#12141C] text-xs tracking-wider uppercase pr-1">
+          <span className="font-display font-bold text-[#12141C] text-xs tracking-wider uppercase pr-1">
             {isOpen ? 'Close' : 'FIT AI'}
           </span>
         </button>
@@ -255,18 +255,18 @@ export default function FitAiAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-4 sm:right-6 z-[9999] w-[94vw] sm:w-[420px] h-[560px] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-[rgba(255,107,53,0.25)] bg-[#191C27] pointer-events-auto text-[#F6F4EE]"
+            className="fixed bottom-24 right-4 sm:right-6 z-[9999] w-[94vw] sm:w-[420px] h-[560px] rounded-2xl flex flex-col overflow-hidden shadow-none border border-[rgba(255,107,53,0.25)] bg-[#191C27] pointer-events-auto text-[#F6F4EE]"
           >
             {/* Header */}
             <div className="p-4 border-b border-[rgba(255,107,53,0.2)] flex items-center justify-between bg-[#1D202C] text-[#F6F4EE]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FF6B35] to-[#FF6B35] flex items-center justify-center shadow-glow">
+                <div className="w-9 h-9 rounded-lg bg-[#FF6B35] flex items-center justify-center shadow-none">
                   <Bot className="w-5 h-5 text-[#12141C]" />
                 </div>
                 <div>
                   <div className="font-display font-bold text-[#F6F4EE] text-sm flex items-center gap-2">
                     FIT AI
-                    <span className="flex items-center gap-1 text-[10px] font-mono text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/40">
+                    <span className="flex items-center gap-1 text-[10px] font-mono text-cyan-300 bg-cyan-950/60 px-2 py-0.5 rounded-full border border-[#FF6B35]/40">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" /> Online
                     </span>
                   </div>
@@ -279,14 +279,14 @@ export default function FitAiAssistant() {
                   type="button"
                   onClick={clearHistory}
                   title="Clear Chat History"
-                  className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/40 hover:text-white transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-[#191C27] hover:bg-white/10 flex items-center justify-center text-[#A8ABB5] hover:text-[#F6F4EE] transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-[#191C27] hover:bg-white/10 flex items-center justify-center text-[#A8ABB5] hover:text-[#F6F4EE] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -316,14 +316,14 @@ export default function FitAiAssistant() {
                     <div
                       className={`p-3.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${
                         msg.sender === 'user'
-                          ? 'bg-[#2F5BFF] text-white rounded-br-none font-medium shadow-md'
-                          : 'bg-white/5 border border-white/10 text-white/90 rounded-bl-none'
+                          ? 'bg-[#2F5BFF] text-[#F6F4EE] rounded-br-none font-medium shadow-md'
+                          : 'bg-[#191C27] border border-[rgba(246,244,238,0.12)] text-[#F6F4EE]/90 rounded-bl-none'
                       }`}
                     >
                       {msg.text}
                     </div>
                   </div>
-                  <span className="text-[9px] text-white/30 mt-1 px-1 font-mono">{msg.timestamp}</span>
+                  <span className="text-[9px] text-[#7d8090] mt-1 px-1 font-mono">{msg.timestamp}</span>
 
                   {/* Clickable Action Buttons */}
                   {msg.actions && msg.sender === 'bot' && (
@@ -336,7 +336,7 @@ export default function FitAiAssistant() {
                             setIsOpen(false);
                             router.push(act.href);
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2F5BFF] hover:bg-[#0038CC] text-white flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2F5BFF] hover:bg-[#2F5BFF] text-[#F6F4EE] flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
                         >
                           <span>{act.label}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export default function FitAiAssistant() {
                           type="button"
                           key={i}
                           onClick={() => handleSend(prompt)}
-                          className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-medium bg-white/5 hover:bg-[#2F5BFF]/20 border border-white/10 hover:border-[#2F5BFF]/40 text-white/70 hover:text-white transition-all text-left cursor-pointer"
+                          className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-medium bg-[#191C27] hover:bg-[#2F5BFF]/20 border border-[rgba(246,244,238,0.12)] hover:border-[#2F5BFF]/40 text-[#c9cbd4] hover:text-[#F6F4EE] transition-all text-left cursor-pointer"
                         >
                           {prompt}
                         </button>
@@ -364,7 +364,7 @@ export default function FitAiAssistant() {
               ))}
 
               {isTyping && (
-                <div className="flex items-center gap-2 text-white/40 text-xs italic font-mono">
+                <div className="flex items-center gap-2 text-[#A8ABB5] text-xs italic font-mono">
                   <div className="w-6 h-6 rounded-lg bg-[#2F5BFF]/30 flex items-center justify-center text-[#2F5BFF] font-bold text-[10px]">
                     AI
                   </div>
@@ -380,19 +380,19 @@ export default function FitAiAssistant() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 border-t border-white/10 bg-black/80 flex items-center gap-2"
+              className="p-3 border-t border-[rgba(246,244,238,0.12)] bg-[#1D202C] flex items-center gap-2"
             >
               <input
                 type="text"
                 placeholder="Ask FIT AI anything about sizing..."
                 value={input}
                 onChange={e => setInput(e.target.value)}
-                className="flex-1 bg-white/5 border border-white/10 focus:border-[#2F5BFF] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/30 outline-none transition-all"
+                className="flex-1 bg-[#191C27] border border-[rgba(246,244,238,0.12)] focus:border-[#2F5BFF] rounded-xl px-3.5 py-2.5 text-xs text-[#F6F4EE] placeholder-white/30 outline-none transition-all"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="w-9 h-9 rounded-xl bg-[#2F5BFF] hover:bg-[#0038CC] disabled:opacity-40 flex items-center justify-center text-white transition-all flex-shrink-0 cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-[#2F5BFF] hover:bg-[#2F5BFF] disabled:opacity-40 flex items-center justify-center text-[#F6F4EE] transition-all flex-shrink-0 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </button>

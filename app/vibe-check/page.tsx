@@ -7,6 +7,7 @@ import {
   Sparkles, Camera, Upload, Flame, Smile, Gem, Activity,
   Lock, RefreshCw, Share2, Check, ArrowRight, ShieldCheck, Award, User
 } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
 
 const MALE_VIBES = [
   {
@@ -124,9 +125,8 @@ export default function FitVibeCheckPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-24 px-6 relative overflow-hidden bg-[#12141C] text-[#F6F4EE]">
+    <div className="page-shell">
       {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-[#FF6B35]/6 blur-[180px] pointer-events-none" />
 
       {/* ── AI VIBE SCANNING OVERLAY ────────────────────────────────────────── */}
       <AnimatePresence>
@@ -139,7 +139,7 @@ export default function FitVibeCheckPage() {
           >
             <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border-2 border-[#FF6B35]/30 animate-ping" />
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FF6B35] to-[#FF6B35] flex items-center justify-center shadow-[0_0_40px_rgba(255,107,53,0.4)]">
+              <div className="w-20 h-20 rounded-[20px] bg-[#FF6B35] flex items-center justify-center shadow-[0_0_40px_rgba(255,107,53,0.4)]">
                 <Sparkles className="w-10 h-10 text-[#12141C] animate-pulse" />
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function FitVibeCheckPage() {
                 <Activity className="w-3.5 h-3.5 animate-spin" /> FITPRINT STYLE MATRIX
               </div>
 
-              <h2 className="font-display font-black text-2xl md:text-3xl text-[#F6F4EE] uppercase">
+              <h2 className="font-display font-bold text-2xl md:text-3xl text-[#F6F4EE] uppercase">
                 {scanStep === 1 && 'Scanning style silhouette...'}
                 {scanStep === 2 && 'Analyzing posture, fashion energy & aura...'}
                 {scanStep === 3 && 'Calculating Signature Style & Presence Index...'}
@@ -168,32 +168,14 @@ export default function FitVibeCheckPage() {
         )}
       </AnimatePresence>
 
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="page-wrap relative z-10">
 
         {/* ── HEADER ──────────────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-10"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FF6B35]/40 bg-[#191C27] text-[#FF6B35] text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF6B35]" />
-            STYLE & PRESENCE EVALUATION
-          </div>
-
-          <h1 className="font-display font-black text-5xl sm:text-6xl text-[#F6F4EE] mb-3 tracking-tight uppercase">
-            FIT VIBE <span className="gradient-text">CHECK</span>
-          </h1>
-
-          <p className="text-[#A8ABB5] text-base max-w-xl mx-auto leading-relaxed">
-            Evaluate your signature style energy, posture aura, and fashion presence.
-          </p>
-        </motion.div>
+        <PageHeader eyebrow="Style check" title="Fit vibe" highlight="check." sub="A quick read on your style energy and fit presence, based on your profile." />
 
         {/* ── STEP 1: MANDATORY PROFILE SYSTEM SELECTION ─────────────────── */}
         {!vibeResult && (
-          <div className="glass-card rounded-3xl p-8 bg-[#1D202C] border border-[#FF6B35]/40 shadow-2xl mb-8 space-y-4">
+          <div className="glass-card rounded-[20px] p-8 bg-[#1D202C] border border-[#FF6B35]/40 shadow-none mb-8 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <label className="block text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
                 STEP 1 — SELECT PROFILE <span className="text-red-400">* REQUIRED</span>
@@ -210,7 +192,7 @@ export default function FitVibeCheckPage() {
               <button
                 type="button"
                 onClick={() => setGender('male')}
-                className={`p-5 rounded-2xl border text-center font-display font-black text-lg uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-3 ${
+                className={`p-5 rounded-2xl border text-center font-display font-bold text-lg uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-3 ${
                   gender === 'male'
                     ? 'bg-[#FF6B35] text-[#12141C] border-[#FF6B35] shadow-lg scale-[1.01]'
                     : 'bg-[#191C27] text-[#F6F4EE] border-[rgba(255,107,53,0.25)] hover:border-[#FF6B35]'
@@ -223,7 +205,7 @@ export default function FitVibeCheckPage() {
               <button
                 type="button"
                 onClick={() => setGender('female')}
-                className={`p-5 rounded-2xl border text-center font-display font-black text-lg uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-3 ${
+                className={`p-5 rounded-2xl border text-center font-display font-bold text-lg uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-3 ${
                   gender === 'female'
                     ? 'bg-[#FF6B35] text-[#12141C] border-[#FF6B35] shadow-lg scale-[1.01]'
                     : 'bg-[#191C27] text-[#F6F4EE] border-[rgba(255,107,53,0.25)] hover:border-[#FF6B35]'
@@ -240,7 +222,7 @@ export default function FitVibeCheckPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`glass-card rounded-3xl p-8 md:p-12 bg-[#1D202C] border shadow-2xl text-center space-y-8 transition-opacity ${
+            className={`glass-card rounded-[20px] p-8 md:p-12 bg-[#1D202C] border shadow-none text-center space-y-8 transition-opacity ${
               gender ? 'opacity-100 border-[#FF6B35]/40' : 'opacity-50 border-[rgba(255,107,53,0.2)] pointer-events-none'
             }`}
           >
@@ -257,14 +239,14 @@ export default function FitVibeCheckPage() {
             {/* Dropzone Container */}
             <div
               onClick={() => gender && fileInputRef.current?.click()}
-              className="p-10 rounded-3xl border-2 border-dashed border-[#FF6B35]/40 hover:border-[#FF6B35] bg-[#191C27]/80 transition-all cursor-pointer group flex flex-col items-center justify-center gap-4"
+              className="p-10 rounded-[20px] border-2 border-dashed border-[#FF6B35]/40 hover:border-[#FF6B35] bg-[#191C27]/80 transition-all cursor-pointer group flex flex-col items-center justify-center gap-4"
             >
               <div className="w-16 h-16 rounded-2xl bg-[#FF6B35]/20 border border-[#FF6B35] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Upload className="w-7 h-7 text-[#FF6B35]" />
               </div>
 
               <div>
-                <div className="font-display font-black text-xl text-[#F6F4EE] uppercase mb-1">
+                <div className="font-display font-bold text-xl text-[#F6F4EE] uppercase mb-1">
                   UPLOAD OUTFIT / STYLE PHOTO
                 </div>
                 <p className="text-xs text-[#A8ABB5]">
@@ -320,7 +302,7 @@ export default function FitVibeCheckPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-card rounded-3xl p-8 md:p-12 bg-[#1D202C] border border-[#FF6B35] shadow-[0_0_50px_rgba(255,107,53,0.25)] space-y-8 relative overflow-hidden"
+            className="glass-card rounded-[20px] p-8 md:p-12 bg-[#1D202C] border border-[#FF6B35] shadow-[0_0_50px_rgba(255,107,53,0.25)] space-y-8 relative overflow-hidden"
           >
             {/* Glowing Accent Ring Visual */}
             <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#FF6B35]/10 blur-3xl pointer-events-none" />
@@ -330,7 +312,7 @@ export default function FitVibeCheckPage() {
                 <Gem className="w-3.5 h-3.5" /> {vibeResult.category}
               </span>
 
-              <h2 className="font-display font-black text-3xl sm:text-5xl text-[#F6F4EE] uppercase tracking-tight">
+              <h2 className="font-display font-bold text-3xl sm:text-5xl text-[#F6F4EE] uppercase tracking-tight">
                 {vibeResult.tagline}
               </h2>
 
@@ -358,7 +340,7 @@ export default function FitVibeCheckPage() {
                       initial={{ width: 0 }}
                       animate={{ width: `${m.score}%` }}
                       transition={{ duration: 1, ease: 'easeOut' }}
-                      className="h-full bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] rounded-full"
+                      className="h-full bg-[#FF6B35] rounded-full"
                     />
                   </div>
 
@@ -398,7 +380,7 @@ export default function FitVibeCheckPage() {
 
               <Link
                 href="/create"
-                className="btn-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl cursor-pointer flex items-center gap-2"
+                className="btn-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-none cursor-pointer flex items-center gap-2"
               >
                 CREATE FITPRINT PROFILE →
               </Link>

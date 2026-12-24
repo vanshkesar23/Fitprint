@@ -6,8 +6,8 @@ import Link from 'next/link';
 
 const brands = [
   { name: 'H&M',         abbr: 'H&M', size: 'M',  angle: 0,   color: '#FF6B35', note: 'True to Size' },
-  { name: 'Zara',        abbr: 'ZR',  size: 'L',  angle: 72,  color: '#7FA32E', note: 'Runs Small' },
-  { name: 'Uniqlo', abbr: 'UQ', size: 'M', angle: 144, color: '#7FA32E', note: 'Relaxed Fit' },
+  { name: 'Zara',        abbr: 'ZR',  size: 'L',  angle: 72,  color: '#2F5BFF', note: 'Runs Small' },
+  { name: 'Uniqlo', abbr: 'UQ', size: 'M', angle: 144, color: '#2F5BFF', note: 'Relaxed Fit' },
   { name: 'Nike', abbr: 'NK', size: 'L', angle: 216, color: '#2F5BFF', note: 'Athletic Fit' },
   { name: 'Levi’s', abbr: 'LV', size: '32', angle: 288, color: '#FF6B35', note: 'Denim Fit' },
 ];
@@ -191,7 +191,7 @@ export default function BrandComparison() {
       // ── SCANLINE ────────────────────────────────────────────────────────
       const scanY = ((t * 1.5) % (H + 40)) - 20;
       ctx!.globalAlpha = 0.05;
-      ctx!.fillStyle = '#7FA32E';
+      ctx!.fillStyle = '#2F5BFF';
       ctx!.fillRect(0, scanY, W, 2);
       ctx!.globalAlpha = 1;
 
@@ -225,7 +225,7 @@ export default function BrandComparison() {
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
             FITPRINT SIZE GUIDE
           </div>
-          <h2 className="font-display font-black text-5xl md:text-6xl text-[#F6F4EE] mb-4 uppercase">
+          <h2 className="font-display font-bold text-5xl md:text-6xl text-[#F6F4EE] mb-4 uppercase">
             Same You. <span className="gradient-text">Different Sizes.</span>
             <br />
             <span className="text-[#A8ABB5] text-4xl">Finally Explained.</span>
@@ -287,7 +287,7 @@ export default function BrandComparison() {
                 <div className="flex items-center gap-3">
                   <div className="text-[#A8ABB5] text-xs font-mono">→</div>
                   <div
-                    className="w-12 h-10 rounded-xl flex items-center justify-center font-display font-black text-base"
+                    className="w-12 h-10 rounded-xl flex items-center justify-center font-display font-bold text-base"
                     style={{
                       background: `linear-gradient(135deg, ${brand.color}30, ${brand.color}15)`,
                       border: `1px solid ${brand.color}60`,

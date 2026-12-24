@@ -9,8 +9,8 @@ const feedbackOptions = [
   { id: 'perfect', label: 'Perfect Fit', emoji: '😊', color: '#FF6B35', desc: 'Fits exactly as expected' },
   { id: 'slightly-tight', label: 'Slightly Tight', emoji: '😐', color: '#FF6B35', desc: 'A bit snug in some areas' },
   { id: 'slightly-loose', label: 'Slightly Loose', emoji: '😐', color: '#FF6B35', desc: 'A bit roomy in some areas' },
-  { id: 'too-small', label: 'Too Small', emoji: '❌', color: '#FF2D78', desc: 'Noticeably small overall' },
-  { id: 'too-large', label: 'Too Large', emoji: '❌', color: '#FF2D78', desc: 'Noticeably large overall' },
+  { id: 'too-small', label: 'Too Small', emoji: '❌', color: '#FF5C7A', desc: 'Noticeably small overall' },
+  { id: 'too-large', label: 'Too Large', emoji: '❌', color: '#FF5C7A', desc: 'Noticeably large overall' },
 ];
 
 const learningMessages = [
@@ -63,37 +63,18 @@ export default function FeedbackPage() {
             <span className="text-5xl">🧠</span>
           </motion.div>
 
-          <h2 className="font-display font-black text-3xl text-white mb-3">
+          <h2 className="font-display font-bold text-3xl text-[#F6F4EE] mb-3">
             FitPrint <span className="gradient-text">Learned!</span>
           </h2>
-          <p className="text-white/50 text-base mb-2">Your feedback has been saved.</p>
-          <p className="text-white/40 text-sm mb-8 leading-relaxed">
+          <p className="text-[#A8ABB5] text-base mb-2">Your feedback has been saved.</p>
+          <p className="text-[#A8ABB5] text-sm mb-8 leading-relaxed">
             Your future recommendations will become more accurate. FitPrint continuously learns from every purchase you make.
           </p>
 
-          {/* Accuracy card */}
-          <div className="glass-card rounded-2xl p-6 mb-8" style={{ border: '1px solid rgba(255,107,53,0.2)' }}>
-            <div className="grid grid-cols-2 gap-4 text-center">
-              <div>
-                <div className="text-white/40 text-xs mb-1">Previous Accuracy</div>
-                <div className="font-display font-black text-2xl text-white/60">92%</div>
-              </div>
-              <div>
-                <div className="text-white/40 text-xs mb-1">Updated Accuracy</div>
-                <div className="font-display font-black text-2xl text-accent-cyan">94%</div>
-              </div>
-            </div>
-            <div className="mt-4 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
-              <motion.div
-                className="h-full rounded-full"
-                style={{ background: 'linear-gradient(90deg,#2F5BFF,#FF6B35)' }}
-                initial={{ width: '92%' }}
-                animate={{ width: '94%' }}
-                transition={{ duration: 1, delay: 0.3 }}
-              />
-            </div>
+          <div className="card-light p-6 mb-8 text-left">
+            <p className="eyebrow">Profile updated</p>
+            <p className="text-sm leading-relaxed">Your feedback is saved on this device and will be used to adjust your future size recommendations.</p>
           </div>
-
           <div className="flex gap-3">
             <button onClick={() => router.push('/shop')} className="btn-primary flex-1 py-3.5 rounded-2xl font-semibold flex items-center justify-center gap-2">
               <ArrowRight className="w-4 h-4" /> Keep Shopping
@@ -121,7 +102,7 @@ export default function FeedbackPage() {
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
-              className="absolute inset-4 rounded-full border-2 border-dashed border-accent-cyan/20"
+              className="absolute inset-4 rounded-full border-2 border-dashed border-[#C6F432]/20"
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <motion.div
@@ -130,7 +111,7 @@ export default function FeedbackPage() {
                 className="w-16 h-16 rounded-full flex items-center justify-center"
                 style={{ background: 'linear-gradient(135deg,rgba(47,91,255,0.3),rgba(255,107,53,0.2))', border: '1px solid rgba(47,91,255,0.5)' }}
               >
-                <RefreshCw className="w-7 h-7 text-primary-300" />
+                <RefreshCw className="w-7 h-7 text-[#7C9BFF]" />
               </motion.div>
             </div>
             {/* Orbiting dots */}
@@ -150,10 +131,10 @@ export default function FeedbackPage() {
             ))}
           </div>
 
-          <h2 className="font-display font-bold text-3xl text-white mb-3">
+          <h2 className="font-display font-bold text-3xl text-[#F6F4EE] mb-3">
             FitPrint is <span className="gradient-text">Learning</span>
           </h2>
-          <p className="text-primary-300 font-mono text-sm mb-8 min-h-[20px]">
+          <p className="text-[#7C9BFF] font-mono text-sm mb-8 min-h-[20px]">
             {learningMessages[Math.min(learningStep, learningMessages.length - 1)]}
           </p>
 
@@ -165,10 +146,10 @@ export default function FeedbackPage() {
                 animate={learningStep > i ? { opacity: 1, x: 0 } : {}}
                 className="flex items-center gap-3 text-sm text-left"
               >
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${learningStep > i ? 'bg-accent-cyan/20' : 'bg-white/5'}`}>
-                  {learningStep > i ? <span className="text-accent-cyan text-[10px]">✓</span> : <span className="text-white/20 text-[10px]">○</span>}
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 ${learningStep > i ? 'bg-[#C6F432]/15' : 'bg-[#191C27]'}`}>
+                  {learningStep > i ? <span className="text-[#C6F432] text-[10px]">✓</span> : <span className="text-[#5c5f6e] text-[10px]">○</span>}
                 </div>
-                <span className={learningStep > i ? 'text-white/70' : 'text-white/20'}>{msg}</span>
+                <span className={learningStep > i ? 'text-[#c9cbd4]' : 'text-[#5c5f6e]'}>{msg}</span>
               </motion.div>
             ))}
           </div>
@@ -178,19 +159,18 @@ export default function FeedbackPage() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-16 px-6 relative">
-      <div className="absolute top-40 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-primary-500/6 blur-[120px] pointer-events-none" />
+    <div className="page-shell">
 
-      <div className="max-w-lg mx-auto">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-          <div className="w-16 h-16 rounded-2xl mx-auto mb-6 flex items-center justify-center"
-            style={{ background: 'rgba(47,91,255,0.15)', border: '1px solid rgba(47,91,255,0.3)' }}>
-            <Zap className="w-7 h-7 text-primary-400" />
+      <div className="page-wrap"><div className="max-w-lg">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
+          <div className="w-14 h-14 rounded-full mb-6 bg-[#FF6B35] flex items-center justify-center"
+            >
+            <Zap className="w-7 h-7 text-[#12141C]" />
           </div>
-          <h1 className="font-display font-black text-4xl text-white mb-3">
+          <h1 className="font-display font-bold text-4xl text-[#F6F4EE] mb-3">
             How did it <span className="gradient-text">fit?</span>
           </h1>
-          <p className="text-white/40 text-sm">
+          <p className="text-[#A8ABB5] text-sm">
             Your feedback trains FitPrint to improve future recommendations
           </p>
         </motion.div>
@@ -213,8 +193,8 @@ export default function FeedbackPage() {
             >
               <span className="text-3xl">{opt.emoji}</span>
               <div className="flex-1">
-                <div className="font-semibold text-white text-sm">{opt.label}</div>
-                <div className="text-white/40 text-xs mt-0.5">{opt.desc}</div>
+                <div className="font-semibold text-[#F6F4EE] text-sm">{opt.label}</div>
+                <div className="text-[#A8ABB5] text-xs mt-0.5">{opt.desc}</div>
               </div>
               <div
                 className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all"
@@ -223,7 +203,7 @@ export default function FeedbackPage() {
                   : { borderColor: 'rgba(255,255,255,0.2)' }
                 }
               >
-                {selected === opt.id && <span className="text-[10px] text-white font-bold">✓</span>}
+                {selected === opt.id && <span className="text-[10px] text-[#F6F4EE] font-bold">✓</span>}
               </div>
             </motion.button>
           ))}
@@ -242,10 +222,10 @@ export default function FeedbackPage() {
           <ArrowRight className="w-4 h-4" />
         </motion.button>
 
-        <p className="text-center text-white/25 text-xs mt-4">
+        <p className="text-center text-[#7d8090] text-xs mt-4">
           This helps FitPrint learn your unique fit preferences
         </p>
       </div>
-    </div>
+    </div></div>
   );
 }

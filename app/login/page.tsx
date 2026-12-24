@@ -55,32 +55,29 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
-      {/* BG */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-primary-500/8 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-accent-cyan/6 blur-[100px] pointer-events-none" />
+    <div className="page-shell flex items-center justify-center">
 
       <div className="w-full max-w-md">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           {/* Logo */}
-          <div className="text-center mb-10">
+          <div className="mb-8">
             <Link href="/" className="inline-flex items-center gap-2 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-cyan flex items-center justify-center shadow-glow">
-                <Zap className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-[#FF6B35] flex items-center justify-center">
+                <Zap className="w-5 h-5 text-[#12141C]" />
               </div>
-              <span className="font-display font-bold text-2xl">Fit<span className="gradient-text-vc">Print</span></span>
+              <span className="font-display font-bold text-2xl">Fitprint<span className="text-[#FF6B35]">.</span></span>
             </Link>
-            <h1 className="font-display font-black text-3xl text-white mb-2">Welcome to FitPrint</h1>
-            <p className="text-white/40 text-sm">Sign in to access your personal Fit Identity</p>
+            <h1 className="font-display font-bold text-3xl text-[#F6F4EE] mb-2">Welcome back.</h1>
+            <p className="text-[#A8ABB5] text-sm">Sign in to access your personal Fit Identity</p>
           </div>
 
           {/* Card */}
-          <div className="glass-card rounded-3xl p-8 space-y-4" style={{ border: '1px solid rgba(47,91,255,0.2)' }}>
+          <div className="card-light p-7 sm:p-8 space-y-4">
             {/* Google Sign In */}
             <button
               onClick={handleGoogle}
               disabled={loading}
-              className="w-full flex items-center justify-center gap-3 py-4 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.02] disabled:opacity-70"
+              className="w-full flex items-center justify-center gap-3 py-4 rounded-full font-semibold text-sm transition-all duration-300 disabled:opacity-70"
               style={{ background: 'white', color: '#1a1a1a', boxShadow: '0 4px 20px rgba(0,0,0,0.3)' }}
             >
               {/* Google icon SVG */}
@@ -94,7 +91,7 @@ export default function LoginPage() {
             </button>
 
             {/* Env note for demo */}
-            <div className="text-center text-white/25 text-[10px] font-mono">
+            <div className="text-center text-[#5c5f6e] text-[11px]">
               {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
                 ? 'Google OAuth configured'
                 : '· Demo mode — Google OAuth ready for configuration ·'}
@@ -102,7 +99,7 @@ export default function LoginPage() {
 
             <div className="flex items-center gap-3 my-2">
               <div className="flex-1 h-[1px] bg-white/[0.08]" />
-              <span className="text-white/25 text-xs">or</span>
+              <span className="text-[#7d8090] text-xs">or</span>
               <div className="flex-1 h-[1px] bg-white/[0.08]" />
             </div>
 
@@ -117,7 +114,7 @@ export default function LoginPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="space-y-2"
                 >
-                  <label className="text-white/60 text-xs font-semibold uppercase tracking-wider block">
+                  <label className="text-[#c9cbd4] text-xs font-semibold uppercase tracking-wider block">
                     Your Name
                   </label>
                   <input
@@ -137,8 +134,8 @@ export default function LoginPage() {
 
               <button
                 onClick={handleGuest}
-                className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.02]"
-                style={{ background: 'rgba(47,91,255,0.15)', border: '1px solid rgba(47,91,255,0.35)', color: 'white' }}
+                className="w-full flex items-center justify-center gap-2 py-4 rounded-full font-semibold text-sm transition-all duration-300"
+                style={{ background: '#12141C', color: '#F6F4EE' }}
               >
                 <User className="w-4 h-4" />
                 {showNameInput ? 'Continue as Guest' : 'Continue as Guest'}
@@ -148,7 +145,7 @@ export default function LoginPage() {
               {!showNameInput && (
                 <button
                   onClick={handleSkip}
-                  className="w-full py-3 text-white/30 hover:text-white/60 text-sm transition-colors"
+                  className="w-full py-3 text-[#7d8090] hover:text-[#c9cbd4] text-sm transition-colors"
                 >
                   Skip → Enter as Demo User
                 </button>
@@ -156,7 +153,7 @@ export default function LoginPage() {
             </motion.div>
 
             {/* Privacy */}
-            <p className="text-center text-white/25 text-[10px] leading-relaxed pt-2 border-t border-white/[0.05]">
+            <p className="text-center text-[#5c5f6e] text-[11px] leading-relaxed pt-3 border-t border-[rgba(18,20,28,0.12)]">
               FitPrint stores your fit profile locally on your device.
               No personal data is sent to any server in demo mode.
             </p>
