@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    unoptimized: true
-  }
+  output: 'export',
+  basePath: '/Fitprint',
+  trailingSlash: true,
+  images: { unoptimized: true }
 }
-
 module.exports = nextConfig

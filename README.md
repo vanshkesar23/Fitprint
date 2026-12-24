@@ -2,7 +2,7 @@
 
 **AI-powered universal fit intelligence platform** — personalized style and fit recommendations powered by machine learning.
 
-🔗 **Live demo:** [fitprint-mu.vercel.app](https://fitprint-mu.vercel.app)
+🔗 **Live demo:** [fitprint-mu.vercel.app](https://vanshkesar.in/Fitprint/)
 
 ## About
 
@@ -15,7 +15,7 @@ Fitprint explores how AI can make fashion personal: instead of generic size char
 - **Styling:** Tailwind CSS
 - **Motion & 3D:** Framer Motion, Three.js (React Three Fiber + Drei), Lenis
 - **Icons:** Lucide React
-- **Deployment:** Vercel
+- **Deployment:** GitHub Pages
 
 ## Run Locally
 
