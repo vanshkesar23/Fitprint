@@ -20,7 +20,7 @@ export default function ParticleField() {
       r: number; a: number; color: string; phase: number;
     }
 
-    const COLORS = ['#6C63FF','#00D4FF','#FF2D78','#FFD700'];
+    const COLORS = ['#2F5BFF','#C6F432','#FF2D78','#C6F432'];
     const pts: P[] = Array.from({ length: 70 }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,

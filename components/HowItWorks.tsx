@@ -11,8 +11,8 @@ const steps = [
     title: 'Create Your Fit Identity',
     description: 'Choose your method: enter body measurements manually, or upload a photo for AI-assisted body proportion analysis.',
     details: ['Smart Fit Profile', 'AI Body Analysis', 'Height & Measurements', 'Fit Preference'],
-    color: '#6C63FF',
-    glow: 'rgba(108,99,255,0.3)',
+    color: '#2F5BFF',
+    glow: 'rgba(47,91,255,0.3)',
   },
   {
     number: '02',
@@ -20,8 +20,8 @@ const steps = [
     title: 'FitPrint AI Analyzes',
     description: 'Our intelligence engine cross-references your body profile against brand-specific garment size data — not generic charts.',
     details: ['Brand Size Mapping', 'Garment Analysis', 'Fit Pattern Scoring', 'Profile Generation'],
-    color: '#00D4FF',
-    glow: 'rgba(0,212,255,0.3)',
+    color: '#C6F432',
+    glow: 'rgba(198,244,50,0.3)',
   },
   {
     number: '03',

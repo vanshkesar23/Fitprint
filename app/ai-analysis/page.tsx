@@ -200,7 +200,7 @@ export default function AIAnalysisPage() {
                   <button
                     onClick={handleStartClick}
                     className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-2xl"
-                    style={{ background: 'linear-gradient(135deg, #00D4FF 0%, #6C63FF 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, #C6F432 0%, #2F5BFF 100%)' }}
                   >
                     <Zap className="w-4 h-4" /> START LIVE BODY SCAN
                   </button>
@@ -278,7 +278,7 @@ export default function AIAnalysisPage() {
                   <button
                     onClick={handleBeginScan}
                     className="btn-primary px-7 py-3 rounded-xl font-bold text-xs flex items-center gap-2"
-                    style={{ background: 'linear-gradient(135deg, #00D4FF 0%, #6C63FF 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, #C6F432 0%, #2F5BFF 100%)' }}
                   >
                     <Zap className="w-4 h-4" /> START SCAN NOW
                   </button>
@@ -413,7 +413,7 @@ export default function AIAnalysisPage() {
               <button
                 onClick={handleFinalizeFitPrint}
                 className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-2xl"
-                style={{ background: 'linear-gradient(135deg, #00D4FF 0%, #6C63FF 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #C6F432 0%, #2F5BFF 100%)' }}
               >
                 <Zap className="w-4 h-4" /> GENERATE MY FITPRINT
               </button>
@@ -451,7 +451,7 @@ export default function AIAnalysisPage() {
                   <button
                     onClick={() => router.push('/compare')}
                     className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2"
-                    style={{ background: 'linear-gradient(135deg, #00D4FF 0%, #6C63FF 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, #C6F432 0%, #2F5BFF 100%)' }}
                   >
                     Compare 50 Brands Now <ArrowRight className="w-4 h-4" />
                   </button>

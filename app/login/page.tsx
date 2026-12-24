@@ -75,7 +75,7 @@ export default function LoginPage() {
           </div>
 
           {/* Card */}
-          <div className="glass-card rounded-3xl p-8 space-y-4" style={{ border: '1px solid rgba(108,99,255,0.2)' }}>
+          <div className="glass-card rounded-3xl p-8 space-y-4" style={{ border: '1px solid rgba(47,91,255,0.2)' }}>
             {/* Google Sign In */}
             <button
               onClick={handleGoogle}
@@ -138,7 +138,7 @@ export default function LoginPage() {
               <button
                 onClick={handleGuest}
                 className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all duration-300 hover:scale-[1.02]"
-                style={{ background: 'rgba(108,99,255,0.15)', border: '1px solid rgba(108,99,255,0.35)', color: 'white' }}
+                style={{ background: 'rgba(47,91,255,0.15)', border: '1px solid rgba(47,91,255,0.35)', color: 'white' }}
               >
                 <User className="w-4 h-4" />
                 {showNameInput ? 'Continue as Guest' : 'Continue as Guest'}

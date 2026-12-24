@@ -132,14 +132,14 @@ export default function ProfilePage() {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-              className="w-full h-full rounded-full border-2 border-[#0047FF]/20 border-t-[#0047FF] absolute inset-0"
+              className="w-full h-full rounded-full border-2 border-[#2F5BFF]/20 border-t-[#2F5BFF] absolute inset-0"
             />
-            <Zap className="w-12 h-12 text-[#0047FF] animate-pulse" />
+            <Zap className="w-12 h-12 text-[#2F5BFF] animate-pulse" />
           </div>
           <h2 className="font-display font-black text-3xl text-white mb-2 tracking-tight">GENERATING FITPRINT</h2>
           <p className="text-white/50 text-xs mb-6 font-mono tracking-wider uppercase">{loadingText}</p>
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mb-3">
-            <div className="h-full bg-gradient-to-r from-[#0047FF] to-[#6C63FF] transition-all duration-300" style={{ width: `${loadingProgress}%` }} />
+            <div className="h-full bg-gradient-to-r from-[#2F5BFF] to-[#2F5BFF] transition-all duration-300" style={{ width: `${loadingProgress}%` }} />
           </div>
           <span className="text-white/40 text-xs font-mono">{loadingProgress}%</span>
         </div>
@@ -176,9 +176,9 @@ export default function ProfilePage() {
                   className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-all duration-300 whitespace-nowrap"
                   style={
                     isActive
-                      ? { background: 'rgba(0,71,255,0.25)', border: '1px solid #0047FF', color: '#FFF' }
+                      ? { background: 'rgba(0,71,255,0.25)', border: '1px solid #2F5BFF', color: '#FFF' }
                       : isDone
-                      ? { background: 'rgba(0,212,255,0.1)', border: '1px solid rgba(0,212,255,0.3)', color: '#00D4FF' }
+                      ? { background: 'rgba(198,244,50,0.1)', border: '1px solid rgba(198,244,50,0.3)', color: '#C6F432' }
                       : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.3)' }
                   }
                 >
@@ -222,7 +222,7 @@ export default function ProfilePage() {
                 <button
                   onClick={() => router.push('/compare')}
                   className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #0047FF, #6C63FF)' }}
+                  style={{ background: 'linear-gradient(135deg, #2F5BFF, #2F5BFF)' }}
                 >
                   Compare 50+ Brands Live <ChevronRight className="w-4 h-4" />
                 </button>
@@ -293,7 +293,7 @@ export default function ProfilePage() {
                         onClick={() => setActivePart(part.id)}
                         className={`p-3.5 rounded-2xl border transition-all cursor-pointer ${
                           activePart === part.id
-                            ? 'bg-[#0047FF]/15 border-[#0047FF] text-white shadow-glow'
+                            ? 'bg-[#2F5BFF]/15 border-[#2F5BFF] text-white shadow-glow'
                             : 'bg-white/5 border-white/10 text-white/70 hover:border-white/20'
                         }`}
                       >
@@ -315,7 +315,7 @@ export default function ProfilePage() {
                             if (part.id === 'hips') setHips(val);
                             if (part.id === 'shoulders') setShoulders(val);
                           }}
-                          className="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white w-full outline-none focus:border-[#0047FF]"
+                          className="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-sm text-white w-full outline-none focus:border-[#2F5BFF]"
                         />
                         {errors[part.id] && <p className="text-red-400 text-[10px] mt-1">{errors[part.id]}</p>}
                       </div>
@@ -360,7 +360,7 @@ export default function ProfilePage() {
                       onClick={() => setFitPreference(pref.id)}
                       className={`p-5 rounded-2xl text-left border transition-all ${
                         fitPreference === pref.id
-                          ? 'border-[#0047FF] bg-[#0047FF]/15 text-white shadow-glow'
+                          ? 'border-[#2F5BFF] bg-[#2F5BFF]/15 text-white shadow-glow'
                           : 'border-white/10 bg-white/5 text-white/60 hover:border-white/20'
                       }`}
                     >
@@ -390,7 +390,7 @@ export default function ProfilePage() {
                     else if (step === 2 && validateStep2()) setStep(3);
                   }}
                   className="btn-primary px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1"
-                  style={{ background: '#0047FF' }}
+                  style={{ background: '#2F5BFF' }}
                 >
                   Continue <ChevronRight className="w-4 h-4" />
                 </button>
@@ -398,7 +398,7 @@ export default function ProfilePage() {
                 <button
                   onClick={handleGenerate}
                   className="btn-primary px-7 py-3 rounded-xl text-xs font-bold flex items-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #0047FF, #6C63FF)' }}
+                  style={{ background: 'linear-gradient(135deg, #2F5BFF, #2F5BFF)' }}
                 >
                   <Zap className="w-4 h-4" /> Generate FitPrint ID
                 </button>

@@ -19,7 +19,7 @@ export default function FitRecommendation({ result, productName, brandName }: Fi
       animate={{ opacity: 1, y: 0 }}
       className="glass-card rounded-3xl p-6 relative overflow-hidden border-primary-500/30"
       style={{
-        background: 'linear-gradient(135deg, rgba(108,99,255,0.12) 0%, rgba(0,212,255,0.06) 100%)',
+        background: 'linear-gradient(135deg, rgba(47,91,255,0.12) 0%, rgba(198,244,50,0.06) 100%)',
       }}
     >
       {/* Header Badge */}

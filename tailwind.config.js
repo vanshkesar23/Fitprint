@@ -8,8 +8,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Outfit', 'sans-serif'],
+        sans: ['DM Sans', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
       },
       colors: {
         primary: {
@@ -18,17 +18,17 @@ module.exports = {
           200: '#c4c6ff',
           300: '#a89fff',
           400: '#8b78ff',
-          500: '#6C63FF',
+          500: '#2F5BFF',
           600: '#5a50e0',
           700: '#4840bb',
           800: '#373096',
           900: '#262071',
         },
         accent: {
-          cyan: '#00D4FF',
+          cyan: '#C6F432',
           magenta: '#FF2D78',
-          violet: '#6C63FF',
-          gold: '#FFD700',
+          violet: '#2F5BFF',
+          gold: '#C6F432',
         },
         dark: {
           950: '#020208',
@@ -44,9 +44,9 @@ module.exports = {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'hero-gradient': 'linear-gradient(135deg, #050510 0%, #0a0a1f 50%, #050510 100%)',
-        'card-gradient': 'linear-gradient(135deg, rgba(108,99,255,0.1) 0%, rgba(0,212,255,0.05) 100%)',
-        'glow-violet': 'radial-gradient(circle, rgba(108,99,255,0.3) 0%, transparent 70%)',
-        'glow-cyan': 'radial-gradient(circle, rgba(0,212,255,0.2) 0%, transparent 70%)',
+        'card-gradient': 'linear-gradient(135deg, rgba(47,91,255,0.1) 0%, rgba(198,244,50,0.05) 100%)',
+        'glow-violet': 'radial-gradient(circle, rgba(47,91,255,0.3) 0%, transparent 70%)',
+        'glow-cyan': 'radial-gradient(circle, rgba(198,244,50,0.2) 0%, transparent 70%)',
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
@@ -65,8 +65,8 @@ module.exports = {
           '50%': { transform: 'translateY(-20px)' },
         },
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(108,99,255,0.3)' },
-          '50%': { boxShadow: '0 0 40px rgba(108,99,255,0.8), 0 0 80px rgba(0,212,255,0.3)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(47,91,255,0.3)' },
+          '50%': { boxShadow: '0 0 40px rgba(47,91,255,0.8), 0 0 80px rgba(198,244,50,0.3)' },
         },
         'slide-up': {
           '0%': { transform: 'translateY(30px)', opacity: '0' },
@@ -89,10 +89,10 @@ module.exports = {
         xs: '2px',
       },
       boxShadow: {
-        'glow-sm': '0 0 10px rgba(108,99,255,0.3)',
-        'glow': '0 0 20px rgba(108,99,255,0.4)',
-        'glow-lg': '0 0 40px rgba(108,99,255,0.5)',
-        'glow-cyan': '0 0 20px rgba(0,212,255,0.4)',
+        'glow-sm': '0 0 10px rgba(47,91,255,0.3)',
+        'glow': '0 0 20px rgba(47,91,255,0.4)',
+        'glow-lg': '0 0 40px rgba(47,91,255,0.5)',
+        'glow-cyan': '0 0 20px rgba(198,244,50,0.4)',
         'glow-magenta': '0 0 20px rgba(255,45,120,0.4)',
         'glass': '0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
         'card': '0 20px 60px rgba(0,0,0,0.5), 0 0 1px rgba(255,255,255,0.1)',

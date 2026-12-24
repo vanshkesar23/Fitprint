@@ -62,7 +62,7 @@ export default function AuthBackgroundCanvas() {
       speedY: Math.random() * 0.35 + 0.1,
       speedX: (Math.random() - 0.5) * 0.2,
       opacity: Math.random() * 0.5 + 0.2,
-      color: ['#C49A6C', '#9C735D', '#D69A4D', '#F5EFE8'][Math.floor(Math.random() * 4)],
+      color: ['#C6F432', '#A8D93A', '#C6F432', '#F6F4EE'][Math.floor(Math.random() * 4)],
     }));
 
     // 2. Floating 3D Size Badges (XS, S, M, L, XL)
@@ -92,7 +92,7 @@ export default function AuthBackgroundCanvas() {
 
       // ── A. SLOW MOVING TECHNICAL GRID ─────────────────────────────────────
       ctx.save();
-      ctx.strokeStyle = 'rgba(196, 154, 108, 0.04)';
+      ctx.strokeStyle = 'rgba(198, 244, 50, 0.04)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 8]);
 
@@ -118,7 +118,7 @@ export default function AuthBackgroundCanvas() {
       const bodyCenterX = width * 0.25 + mouseX;
       const bodyCenterY = height * 0.5 + mouseY;
 
-      ctx.strokeStyle = 'rgba(196, 154, 108, 0.07)';
+      ctx.strokeStyle = 'rgba(198, 244, 50, 0.07)';
       ctx.lineWidth = 1.2;
 
       // Shoulder line
@@ -156,8 +156,8 @@ export default function AuthBackgroundCanvas() {
       // ── C. SUBTLE SCANNING LINE (AI Body Analysis sweep) ────────────────
       ctx.save();
       const scanGrad = ctx.createLinearGradient(0, scanY - 30, 0, scanY);
-      scanGrad.addColorStop(0, 'rgba(196, 154, 108, 0)');
-      scanGrad.addColorStop(0.5, 'rgba(196, 154, 108, 0.08)');
+      scanGrad.addColorStop(0, 'rgba(198, 244, 50, 0)');
+      scanGrad.addColorStop(0.5, 'rgba(198, 244, 50, 0.08)');
       scanGrad.addColorStop(1, 'rgba(102, 184, 201, 0.04)');
 
       ctx.fillStyle = scanGrad;
@@ -199,19 +199,19 @@ export default function AuthBackgroundCanvas() {
         ctx.translate(bx, by);
 
         // Badge halo glow
-        ctx.fillStyle = 'rgba(196, 154, 108, 0.03)';
+        ctx.fillStyle = 'rgba(198, 244, 50, 0.03)';
         ctx.beginPath();
         ctx.arc(0, 0, badgeSize, 0, Math.PI * 2);
         ctx.fill();
 
         // Badge border
-        ctx.strokeStyle = 'rgba(196, 154, 108, 0.18)';
+        ctx.strokeStyle = 'rgba(198, 244, 50, 0.18)';
         ctx.lineWidth = 1;
         ctx.strokeRect(-badgeSize / 2, -badgeSize / 2, badgeSize, badgeSize);
 
         // Badge text
         ctx.fillStyle = 'rgba(245, 239, 232, 0.25)';
-        ctx.font = `bold ${Math.round(11 * b.scale)}px "Outfit", sans-serif`;
+        ctx.font = `bold ${Math.round(11 * b.scale)}px "Space Grotesk", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(b.label, 0, 0);
@@ -241,8 +241,8 @@ export default function AuthBackgroundCanvas() {
       />
 
       {/* Live Telemetry AI Status Indicator in corner */}
-      <div className="absolute bottom-6 left-6 z-20 hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1E1714]/80 border border-[rgba(196,154,108,0.25)] backdrop-blur-md text-[10px] font-mono text-[#C49A6C] tracking-widest uppercase shadow-lg">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#C49A6C] animate-pulse" />
+      <div className="absolute bottom-6 left-6 z-20 hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#191C27]/80 border border-[rgba(198,244,50,0.25)] backdrop-blur-md text-[10px] font-mono text-[#C6F432] tracking-widest uppercase shadow-lg">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#C6F432] animate-pulse" />
         <span>{TELEMETRY_MESSAGES[telemetryIndex]}</span>
       </div>
     </>

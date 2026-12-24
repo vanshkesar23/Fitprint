@@ -86,9 +86,9 @@ export default function DemoPage() {
         {step === 1 && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-xl mx-auto text-center">
             <TiltCard strength={10}>
-              <div className="glass-card rounded-3xl p-10 border-[#0047FF]/30 bg-gradient-to-b from-[#0047FF]/15 via-black to-purple-950/20 text-center space-y-6 shadow-2xl">
-                <div className="w-16 h-16 rounded-2xl bg-[#0047FF]/20 border border-[#0047FF]/40 flex items-center justify-center mx-auto shadow-glow">
-                  <Zap className="w-8 h-8 text-[#0047FF]" />
+              <div className="glass-card rounded-3xl p-10 border-[#2F5BFF]/30 bg-gradient-to-b from-[#2F5BFF]/15 via-black to-purple-950/20 text-center space-y-6 shadow-2xl">
+                <div className="w-16 h-16 rounded-2xl bg-[#2F5BFF]/20 border border-[#2F5BFF]/40 flex items-center justify-center mx-auto shadow-glow">
+                  <Zap className="w-8 h-8 text-[#2F5BFF]" />
                 </div>
 
                 <div>
@@ -112,7 +112,7 @@ export default function DemoPage() {
                 <button
                   onClick={handleStartDemo}
                   className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-2xl"
-                  style={{ background: 'linear-gradient(135deg, #0047FF 0%, #6C63FF 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #2F5BFF 0%, #2F5BFF 100%)' }}
                 >
                   START DEMO <ArrowRight className="w-4 h-4" />
                 </button>
@@ -138,7 +138,7 @@ export default function DemoPage() {
                       onClick={() => setCategory(cat)}
                       className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
                         category === cat
-                          ? 'bg-[#0047FF] text-white border border-[#0047FF] shadow-glow'
+                          ? 'bg-[#2F5BFF] text-white border border-[#2F5BFF] shadow-glow'
                           : 'bg-white/5 border border-white/10 text-white/60 hover:text-white'
                       }`}
                     >
@@ -178,7 +178,7 @@ export default function DemoPage() {
                 <button
                   onClick={handleAnalyzeDemo}
                   className="btn-primary w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-2xl"
-                  style={{ background: 'linear-gradient(135deg, #0047FF 0%, #6C63FF 100%)' }}
+                  style={{ background: 'linear-gradient(135deg, #2F5BFF 0%, #2F5BFF 100%)' }}
                 >
                   <Zap className="w-4 h-4" /> ANALYZE DEMO FIT
                 </button>

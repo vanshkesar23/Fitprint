@@ -37,7 +37,7 @@ export default function DashboardPage() {
               HELLO, <span className="gradient-text uppercase">{userName}</span>
             </h1>
           </div>
-          <Link href="/create" className="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" style={{ background: '#0047FF' }}>
+          <Link href="/create" className="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" style={{ background: '#2F5BFF' }}>
             Update Profile <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -46,11 +46,11 @@ export default function DashboardPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-3xl p-8 mb-8 relative overflow-hidden glass-card border-[#0047FF]/40 bg-gradient-to-r from-[#0047FF]/20 via-black to-[#6C63FF]/20"
+          className="rounded-3xl p-8 mb-8 relative overflow-hidden glass-card border-[#2F5BFF]/40 bg-gradient-to-r from-[#2F5BFF]/20 via-black to-[#2F5BFF]/20"
         >
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
             <div className="flex items-center gap-5">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0047FF] to-[#6C63FF] flex items-center justify-center font-bold text-white text-xl shadow-glow">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#2F5BFF] to-[#2F5BFF] flex items-center justify-center font-bold text-white text-xl shadow-glow">
                 <Zap className="w-8 h-8 text-white" />
               </div>
               <div>
@@ -69,7 +69,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="flex gap-3">
-              <Link href="/compare" className="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" style={{ background: '#0047FF' }}>
+              <Link href="/compare" className="btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5" style={{ background: '#2F5BFF' }}>
                 Compare 50+ Brands <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

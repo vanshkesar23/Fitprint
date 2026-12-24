@@ -24,8 +24,8 @@ import BrandAvatar from '@/components/BrandAvatar';
 function SizingBadge({ tendency }: { tendency: 'small' | 'true' | 'large' }) {
   const map = {
     small: { label: 'Runs Small', color: '#FF2D78', icon: TrendingDown },
-    true:  { label: 'True to Size', color: '#00D4FF', icon: Minus },
-    large: { label: 'Runs Large', color: '#FFD700', icon: TrendingUp },
+    true:  { label: 'True to Size', color: '#C6F432', icon: Minus },
+    large: { label: 'Runs Large', color: '#C6F432', icon: TrendingUp },
   };
   const { label, color, icon: Icon } = map[tendency];
   return (
@@ -50,7 +50,7 @@ function BrandCard({ brand, index }: { brand: BrandProfile; index: number }) {
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.3) }}
     >
       <TiltCard strength={8} className="h-full">
-        <div className="glass-card rounded-2xl p-6 h-full flex flex-col justify-between cursor-default border-white/10 hover:border-[#0047FF]/50 bg-black/60 transition-all group">
+        <div className="glass-card rounded-2xl p-6 h-full flex flex-col justify-between cursor-default border-white/10 hover:border-[#2F5BFF]/50 bg-black/60 transition-all group">
 
           {/* Top Brand Info */}
           <div>
@@ -91,7 +91,7 @@ function BrandCard({ brand, index }: { brand: BrandProfile; index: number }) {
           {/* CTA Link */}
           <Link
             href={`/brands/${brand.id}`}
-            className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-[#0047FF]/15 hover:bg-[#0047FF] border border-[#0047FF]/30 text-white group"
+            className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-[#2F5BFF]/15 hover:bg-[#2F5BFF] border border-[#2F5BFF]/30 text-white group"
           >
             <span>View Size Chart & Fit</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -127,7 +127,7 @@ export default function BrandsPage() {
         {/* ── HEADER ──────────────────────────────────────────────── */}
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }} className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0047FF]/40 bg-[#0047FF]/10 text-[#0047FF] text-xs font-mono font-bold tracking-widest uppercase mb-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2F5BFF]/40 bg-[#2F5BFF]/10 text-[#2F5BFF] text-xs font-mono font-bold tracking-widest uppercase mb-5">
             <Globe className="w-3.5 h-3.5" /> FIT INTELLIGENCE DATABASE
           </div>
           <h1 className="font-display font-black text-5xl md:text-6xl text-white mb-4 tracking-tight">
@@ -150,7 +150,7 @@ export default function BrandsPage() {
               placeholder="Search your favourite brand (Nike, H&M, Roadster, Zara, Manyavar...)"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="input-glass w-full pl-11 pr-4 py-3.5 rounded-2xl text-sm bg-black/60 border-white/10 focus:border-[#0047FF]"
+              className="input-glass w-full pl-11 pr-4 py-3.5 rounded-2xl text-sm bg-black/60 border-white/10 focus:border-[#2F5BFF]"
             />
             {search && (
               <button onClick={() => setSearch('')} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs text-white/40 hover:text-white">
@@ -167,7 +167,7 @@ export default function BrandsPage() {
                 onClick={() => setActiveGroup(cat.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all ${
                   activeGroup === cat.id
-                    ? 'bg-[#0047FF] text-white shadow-glow border border-[#0047FF]'
+                    ? 'bg-[#2F5BFF] text-white shadow-glow border border-[#2F5BFF]'
                     : 'bg-white/5 border border-white/10 text-white/60 hover:text-white hover:border-white/20'
                 }`}
               >
@@ -200,7 +200,7 @@ export default function BrandsPage() {
               <div className="text-5xl mb-4">🔍</div>
               <h3 className="font-display font-bold text-xl text-white mb-2">No brand matches found</h3>
               <p className="text-white/40 text-sm mb-4">Try searching another brand name or clear search filters</p>
-              <button onClick={() => { setSearch(''); setActiveGroup('all'); }} className="btn-primary text-xs px-5 py-2.5 rounded-xl font-bold" style={{ background: '#0047FF' }}>
+              <button onClick={() => { setSearch(''); setActiveGroup('all'); }} className="btn-primary text-xs px-5 py-2.5 rounded-xl font-bold" style={{ background: '#2F5BFF' }}>
                 Reset Brand Filters
               </button>
             </motion.div>
@@ -216,8 +216,8 @@ export default function BrandsPage() {
           className="mt-24 text-center"
         >
           <TiltCard strength={5} className="inline-block w-full max-w-3xl">
-            <div className="glass-card rounded-3xl p-10 border-[#0047FF]/30 bg-gradient-to-r from-[#0047FF]/10 via-black to-purple-900/10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0047FF]/20 text-[#0047FF] text-xs font-mono font-bold uppercase mb-4 border border-[#0047FF]/40">
+            <div className="glass-card rounded-3xl p-10 border-[#2F5BFF]/30 bg-gradient-to-r from-[#2F5BFF]/10 via-black to-purple-900/10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2F5BFF]/20 text-[#2F5BFF] text-xs font-mono font-bold uppercase mb-4 border border-[#2F5BFF]/40">
                 <Sparkles className="w-3.5 h-3.5" /> Brand Scaling Architecture
               </div>
               <h3 className="font-display font-black text-3xl md:text-4xl text-white mb-3">

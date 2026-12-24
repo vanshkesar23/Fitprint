@@ -73,14 +73,14 @@ export default function ComparePage() {
   return (
     <div className="min-h-screen pt-24 pb-20 px-6 relative overflow-hidden bg-[#050505] text-white">
       {/* Background glow decorations */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-[#0047FF]/10 blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-[#2F5BFF]/10 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-purple-600/10 blur-[140px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#0047FF]/40 bg-[#0047FF]/10 text-[#0047FF] text-xs font-mono font-bold tracking-widest uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#2F5BFF]/40 bg-[#2F5BFF]/10 text-[#2F5BFF] text-xs font-mono font-bold tracking-widest uppercase mb-4">
             <Zap className="w-3.5 h-3.5" /> Multi-Brand Fit Comparison Engine
           </div>
           <h1 className="font-display font-black text-4xl md:text-5xl text-white mb-3">
@@ -99,7 +99,7 @@ export default function ComparePage() {
           className="glass-card rounded-2xl p-5 mb-8 flex flex-wrap items-center justify-between gap-4 border-white/10 bg-black/60"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0047FF] to-[#6C63FF] flex items-center justify-center font-mono text-white font-bold text-xs shadow-glow">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2F5BFF] to-[#2F5BFF] flex items-center justify-center font-mono text-white font-bold text-xs shadow-glow">
               {user?.fitprintId || 'FP-8294'}
             </div>
             <div>
@@ -178,7 +178,7 @@ export default function ComparePage() {
                 onClick={() => setCategory(cat)}
                 className={`px-5 py-3 rounded-2xl text-sm font-semibold flex items-center gap-2.5 transition-all ${
                   category === cat
-                    ? 'bg-[#0047FF] text-white shadow-glow border border-[#0047FF]'
+                    ? 'bg-[#2F5BFF] text-white shadow-glow border border-[#2F5BFF]'
                     : 'bg-white/5 border border-white/10 text-white/50 hover:text-white'
                 }`}
               >
@@ -191,7 +191,7 @@ export default function ComparePage() {
           <button
             onClick={startMultiAnalysis}
             className="btn-primary px-8 py-4 rounded-2xl font-bold text-base shadow-2xl inline-flex items-center gap-3"
-            style={{ background: 'linear-gradient(135deg, #0047FF 0%, #6C63FF 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #2F5BFF 0%, #2F5BFF 100%)' }}
           >
             <Zap className="w-5 h-5" /> ANALYZE MY FIT ACROSS {selectedBrandIds.length} BRANDS
           </button>

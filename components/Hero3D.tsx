@@ -23,7 +23,7 @@ export default function Hero3D() {
     let t = 0;
 
     // ── PARTICLE FIELD ────────────────────────────────────────────────────────
-    const COLORS = ['#4A90A4', '#66B8C9', '#D69A4D', '#C96B3B', '#7D6B9E', '#C49A6C'];
+    const COLORS = ['#4A90A4', '#7C9BFF', '#C6F432', '#2F5BFF', '#7D6B9E', '#C6F432'];
     interface Particle {
       x: number; y: number; vx: number; vy: number;
       r: number; color: string; alpha: number; life: number;
@@ -39,19 +39,19 @@ export default function Hero3D() {
 
     // ── DATA NODES ────────────────────────────────────────────────────────────
     const nodes = [
-      { label: 'Chest: 98cm',   angle: -30, radius: 200, color: '#66B8C9', dotR: 3.5 },
-      { label: 'Waist: 82cm',   angle: 20,  radius: 195, color: '#D69A4D', dotR: 3.5 },
-      { label: 'Shoulders: 46cm', angle: -90, radius: 210, color: '#C49A6C', dotR: 3.5 },
+      { label: 'Chest: 98cm',   angle: -30, radius: 200, color: '#7C9BFF', dotR: 3.5 },
+      { label: 'Waist: 82cm',   angle: 20,  radius: 195, color: '#C6F432', dotR: 3.5 },
+      { label: 'Shoulders: 46cm', angle: -90, radius: 210, color: '#C6F432', dotR: 3.5 },
       { label: 'Hips: 100cm',   angle: 60,  radius: 200, color: '#7D6B9E', dotR: 3.5 },
     ];
 
     // ── SIZE BADGES ───────────────────────────────────────────────────────────
     const badges = [
       { label: 'XS', ang: 0,   r: 170, color: '#4A90A4' },
-      { label: 'S',  ang: 72,  r: 188, color: '#66B8C9' },
-      { label: 'M',  ang: 144, r: 175, color: '#C49A6C' },
-      { label: 'L',  ang: 216, r: 185, color: '#D69A4D' },
-      { label: 'XL', ang: 288, r: 172, color: '#C96B3B' },
+      { label: 'S',  ang: 72,  r: 188, color: '#7C9BFF' },
+      { label: 'M',  ang: 144, r: 175, color: '#C6F432' },
+      { label: 'L',  ang: 216, r: 185, color: '#C6F432' },
+      { label: 'XL', ang: 288, r: 172, color: '#2F5BFF' },
     ];
 
     // ── NEURAL NETWORK NODES ─────────────────────────────────────────────────
@@ -156,7 +156,7 @@ export default function Hero3D() {
 
       // Label
       ctx.fillStyle = color;
-      ctx.font = `bold ${label.length > 1 ? 12 : 14}px "Outfit","Inter",sans-serif`;
+      ctx.font = `bold ${label.length > 1 ? 12 : 14}px "Space Grotesk","DM Sans",sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(label, bx, by);
       ctx.restore();
@@ -179,7 +179,7 @@ export default function Hero3D() {
 
       ctx.shadowBlur = 0;
       ctx.fillStyle = color;
-      ctx.font = '10px "Inter",monospace';
+      ctx.font = '10px "DM Sans",monospace';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, lx, ly);
       ctx.restore();
@@ -202,7 +202,7 @@ export default function Hero3D() {
       const scale = Math.max(0.65, Math.min(1.25, Math.min(W, H) / 600));
 
       // ── GRID BG ──────────────────────────────────────────────────────────
-      ctx.strokeStyle = 'rgba(108,99,255,0.04)';
+      ctx.strokeStyle = 'rgba(47,91,255,0.04)';
       ctx.lineWidth = 1;
       for (let x = 0; x < W; x += 40) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
@@ -227,8 +227,8 @@ export default function Hero3D() {
 
       // ── AMBIENT GLOW BEHIND FIGURE ────────────────────────────────────────
       const glowR = ctx.createRadialGradient(cx, cy, 0, cx, cy, 200 * scale);
-      glowR.addColorStop(0, 'rgba(108,99,255,0.18)');
-      glowR.addColorStop(0.5, 'rgba(0,212,255,0.08)');
+      glowR.addColorStop(0, 'rgba(47,91,255,0.18)');
+      glowR.addColorStop(0.5, 'rgba(198,244,50,0.08)');
       glowR.addColorStop(1, 'transparent');
       ctx.fillStyle = glowR;
       ctx.beginPath(); ctx.arc(cx, cy, 220 * scale, 0, Math.PI * 2); ctx.fill();
@@ -266,8 +266,8 @@ export default function Hero3D() {
 
       // ── ORBITING ELLIPSES ─────────────────────────────────────────────────
       const orbits = [
-        { rx: 160, ry: 85, speed: 0.003, color: 'rgba(108,99,255,0.12)', dash: true },
-        { rx: 200, ry: 105, speed: -0.002, color: 'rgba(0,212,255,0.08)', dash: false },
+        { rx: 160, ry: 85, speed: 0.003, color: 'rgba(47,91,255,0.12)', dash: true },
+        { rx: 200, ry: 105, speed: -0.002, color: 'rgba(198,244,50,0.08)', dash: false },
         { rx: 240, ry: 125, speed: 0.0015, color: 'rgba(255,45,120,0.06)', dash: true },
       ];
       orbits.forEach(orb => {
@@ -312,13 +312,13 @@ export default function Hero3D() {
       if (scanLineY > cy - 160 * scale && scanLineY < cy + 160 * scale) {
         const scanGrad = ctx.createLinearGradient(cx - 80 * scale, 0, cx + 80 * scale, 0);
         scanGrad.addColorStop(0, 'transparent');
-        scanGrad.addColorStop(0.3, 'rgba(0,212,255,0.7)');
-        scanGrad.addColorStop(0.5, 'rgba(0,212,255,1)');
-        scanGrad.addColorStop(0.7, 'rgba(0,212,255,0.7)');
+        scanGrad.addColorStop(0.3, 'rgba(198,244,50,0.7)');
+        scanGrad.addColorStop(0.5, 'rgba(198,244,50,1)');
+        scanGrad.addColorStop(0.7, 'rgba(198,244,50,0.7)');
         scanGrad.addColorStop(1, 'transparent');
         ctx.strokeStyle = scanGrad;
         ctx.lineWidth = 1.5;
-        ctx.shadowBlur = 15; ctx.shadowColor = '#00D4FF';
+        ctx.shadowBlur = 15; ctx.shadowColor = '#C6F432';
         ctx.beginPath();
         ctx.moveTo(cx - 80 * scale, scanLineY);
         ctx.lineTo(cx + 80 * scale, scanLineY);
@@ -327,19 +327,19 @@ export default function Hero3D() {
 
         // Scan glow area
         const scanHalo = ctx.createLinearGradient(0, scanLineY - 8, 0, scanLineY + 8);
-        scanHalo.addColorStop(0, 'rgba(0,212,255,0)');
-        scanHalo.addColorStop(0.5, 'rgba(0,212,255,0.06)');
-        scanHalo.addColorStop(1, 'rgba(0,212,255,0)');
+        scanHalo.addColorStop(0, 'rgba(198,244,50,0)');
+        scanHalo.addColorStop(0.5, 'rgba(198,244,50,0.06)');
+        scanHalo.addColorStop(1, 'rgba(198,244,50,0)');
         ctx.fillStyle = scanHalo;
         ctx.fillRect(cx - 85 * scale, scanLineY - 8, 170 * scale, 16);
       }
 
       // ── MEASUREMENT INDICATOR LINES ───────────────────────────────────────
       const measurements = [
-        { y: -70, label: 'Shoulders', color: '#6C63FF' },
-        { y: -25, label: 'Chest',     color: '#00D4FF' },
+        { y: -70, label: 'Shoulders', color: '#2F5BFF' },
+        { y: -25, label: 'Chest',     color: '#C6F432' },
         { y: 30,  label: 'Waist',     color: '#FF2D78' },
-        { y: 75,  label: 'Hips',      color: '#FFD700' },
+        { y: 75,  label: 'Hips',      color: '#C6F432' },
       ];
 
       measurements.forEach(m => {
@@ -406,9 +406,9 @@ export default function Hero3D() {
       const pulseR = 50 + Math.sin(t * 0.04) * 8;
       const pulseAlpha = 0.12 + Math.sin(t * 0.04) * 0.06;
       ctx.globalAlpha = pulseAlpha;
-      ctx.strokeStyle = '#6C63FF';
+      ctx.strokeStyle = '#2F5BFF';
       ctx.lineWidth = 1.5;
-      ctx.shadowBlur = 20; ctx.shadowColor = '#6C63FF';
+      ctx.shadowBlur = 20; ctx.shadowColor = '#2F5BFF';
       ctx.beginPath(); ctx.arc(cx, cy, pulseR * scale, 0, Math.PI * 2); ctx.stroke();
       ctx.globalAlpha = 1; ctx.shadowBlur = 0;
 
@@ -447,7 +447,7 @@ export default function Hero3D() {
         transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
       >
         <div className="w-[420px] h-[420px] rounded-full"
-          style={{ border: '1px dashed rgba(108,99,255,0.1)' }} />
+          style={{ border: '1px dashed rgba(47,91,255,0.1)' }} />
       </motion.div>
 
       <motion.div
@@ -456,7 +456,7 @@ export default function Hero3D() {
         transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
       >
         <div className="w-[540px] h-[540px] rounded-full"
-          style={{ border: '1px dashed rgba(0,212,255,0.06)' }} />
+          style={{ border: '1px dashed rgba(198,244,50,0.06)' }} />
       </motion.div>
 
       {/* Corner brackets */}
@@ -472,7 +472,7 @@ export default function Hero3D() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5 + i * 0.1 }}
           className={`absolute w-8 h-8 ${cls} pointer-events-none`}
-          style={{ borderColor: 'rgba(0,212,255,0.3)' }}
+          style={{ borderColor: 'rgba(198,244,50,0.3)' }}
         />
       ))}
 
