@@ -8,7 +8,8 @@ import { ShieldAlert, CheckCircle2, Lock } from 'lucide-react';
 
 export default function AuthGuard({ children }: { children: React.ReactNode }) {
   const { user, isLoaded, toastMessage, clearToast } = useFitPrint();
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname && rawPathname.length > 1 ? rawPathname.replace(/\/+$/, '') : rawPathname;
   const router = useRouter();
 
   const isUserFullyVerified = user && user.emailVerified;
