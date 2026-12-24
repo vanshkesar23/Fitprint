@@ -139,7 +139,7 @@ export default function FitVibeCheckPage() {
           >
             <div className="relative w-28 h-28 mb-8 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border-2 border-[#C6F432]/30 animate-ping" />
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#C6F432] to-[#A8D93A] flex items-center justify-center shadow-[0_0_40px_rgba(198,244,50,0.4)]">
+              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#C6F432] to-[#C6F432] flex items-center justify-center shadow-[0_0_40px_rgba(198,244,50,0.4)]">
                 <Sparkles className="w-10 h-10 text-[#12141C] animate-pulse" />
               </div>
             </div>
@@ -358,7 +358,7 @@ export default function FitVibeCheckPage() {
                       initial={{ width: 0 }}
                       animate={{ width: `${m.score}%` }}
                       transition={{ duration: 1, ease: 'easeOut' }}
-                      className="h-full bg-gradient-to-r from-[#C6F432] to-[#A8D93A] rounded-full"
+                      className="h-full bg-gradient-to-r from-[#C6F432] to-[#C6F432] rounded-full"
                     />
                   </div>
 

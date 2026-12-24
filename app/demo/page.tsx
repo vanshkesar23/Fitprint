@@ -66,7 +66,7 @@ export default function DemoPage() {
   const selectedBrands = selectedBrandIds.map(id => brandById[id]).filter(Boolean);
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#050505] text-white">
+    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#12141C] text-white">
       <div className="max-w-5xl mx-auto">
 
         {/* Banner */}

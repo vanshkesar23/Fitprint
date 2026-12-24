@@ -62,7 +62,7 @@ export default function AuthBackgroundCanvas() {
       speedY: Math.random() * 0.35 + 0.1,
       speedX: (Math.random() - 0.5) * 0.2,
       opacity: Math.random() * 0.5 + 0.2,
-      color: ['#C6F432', '#A8D93A', '#C6F432', '#F6F4EE'][Math.floor(Math.random() * 4)],
+      color: ['#C6F432', '#C6F432', '#C6F432', '#F6F4EE'][Math.floor(Math.random() * 4)],
     }));
 
     // 2. Floating 3D Size Badges (XS, S, M, L, XL)

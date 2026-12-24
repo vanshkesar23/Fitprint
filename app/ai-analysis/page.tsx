@@ -147,7 +147,7 @@ export default function AIAnalysisPage() {
   const progressBarAscii = '█'.repeat(filledBlocks) + '░'.repeat(10 - filledBlocks);
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#050505] text-white">
+    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#12141C] text-white">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}

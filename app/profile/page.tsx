@@ -126,7 +126,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6 bg-[#0A0A0A] text-white">
+      <div className="min-h-screen flex items-center justify-center px-6 bg-[#12141C] text-white">
         <div className="text-center max-w-sm mx-auto">
           <div className="relative w-40 h-40 mx-auto mb-8 flex items-center justify-center">
             <motion.div
@@ -148,7 +148,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#0A0A0A] text-white">
+    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#12141C] text-white">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}

@@ -42,7 +42,7 @@ export default function AuthRichAmbientCanvas() {
       vx: (Math.random() - 0.5) * 0.3,
       vy: (Math.random() - 0.5) * 0.3,
       radius: Math.random() * 2 + 1,
-      color: ['#C6F432', '#A8D93A', '#C6F432', '#7C9BFF'][Math.floor(Math.random() * 4)],
+      color: ['#C6F432', '#C6F432', '#C6F432', '#7C9BFF'][Math.floor(Math.random() * 4)],
     }));
 
     // ── 2. FLOATING MINI SIZING LABELS (XS, S, M, L, XL, XXL) ──────────────

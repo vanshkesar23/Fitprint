@@ -51,7 +51,7 @@ export default function AuthFitIntelligenceVisual() {
       { size: 'S',  angle: 72,  speed: 0.008, color: '#C6F432' },
       { size: 'M',  angle: 144, speed: 0.008, color: '#F6F4EE' },
       { size: 'L',  angle: 216, speed: 0.008, color: '#C6F432' },
-      { size: 'XL', angle: 288, speed: 0.008, color: '#A8D93A' },
+      { size: 'XL', angle: 288, speed: 0.008, color: '#C6F432' },
     ];
 
     let time = 0;

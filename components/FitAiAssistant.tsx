@@ -236,7 +236,7 @@ export default function FitAiAssistant() {
         <button
           type="button"
           onClick={() => setIsOpen(v => !v)}
-          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-gradient-to-r from-[#C6F432] to-[#A8D93A] border border-[#C6F432]"
+          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-gradient-to-r from-[#C6F432] to-[#C6F432] border border-[#C6F432]"
         >
           <div className="relative w-5 h-5 flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-[#12141C]" />
@@ -260,7 +260,7 @@ export default function FitAiAssistant() {
             {/* Header */}
             <div className="p-4 border-b border-[rgba(198,244,50,0.2)] flex items-center justify-between bg-[#1D202C] text-[#F6F4EE]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C6F432] to-[#A8D93A] flex items-center justify-center shadow-glow">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C6F432] to-[#C6F432] flex items-center justify-center shadow-glow">
                   <Bot className="w-5 h-5 text-[#12141C]" />
                 </div>
                 <div>

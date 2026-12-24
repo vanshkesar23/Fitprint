@@ -9,7 +9,7 @@ const brands = [
   { name: 'Zara',        abbr: 'ZR',  size: 'L',  angle: 72,  color: '#7FA32E', note: 'Runs Small' },
   { name: 'Uniqlo', abbr: 'UQ', size: 'M', angle: 144, color: '#7FA32E', note: 'Relaxed Fit' },
   { name: 'Nike', abbr: 'NK', size: 'L', angle: 216, color: '#2F5BFF', note: 'Athletic Fit' },
-  { name: 'Levi’s', abbr: 'LV', size: '32', angle: 288, color: '#A8D93A', note: 'Denim Fit' },
+  { name: 'Levi’s', abbr: 'LV', size: '32', angle: 288, color: '#C6F432', note: 'Denim Fit' },
 ];
 
 export default function BrandComparison() {

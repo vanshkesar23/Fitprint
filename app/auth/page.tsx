@@ -3,10 +3,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Zap, Sparkles, ShieldCheck, User, Mail, Key, Eye, EyeOff, Check, X, ArrowRight, RefreshCw, Lock } from 'lucide-react';
+import { Zap, ShieldCheck, User, Mail, Key, Eye, EyeOff, Check, X, RefreshCw } from 'lucide-react';
 import { useFitPrint } from '@/lib/context';
-import AuthRichAmbientCanvas from '@/components/AuthRichAmbientCanvas';
-import AuthFitIntelligenceVisual from '@/components/AuthFitIntelligenceVisual';
 
 export default function AuthPage() {
   const router = useRouter();
@@ -213,9 +211,8 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#12141C] text-[#F6F4EE] flex flex-col lg:flex-row relative overflow-hidden">
+    <div className="min-h-screen w-full bg-[#12141C] text-[#F6F4EE] flex flex-col lg:flex-row">
       {/* ── RICH AMBIENT AI CANVAS ENGINE ───────────────────────────────────── */}
-      <AuthRichAmbientCanvas />
 
       {/* ── CINEMATIC LOADING OVERLAY ────────────────────────────────────────── */}
       <AnimatePresence>
@@ -228,7 +225,7 @@ export default function AuthPage() {
           >
             <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border-2 border-[#C6F432]/30 animate-ping" />
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#C6F432] to-[#A8D93A] flex items-center justify-center shadow-glow">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#C6F432] to-[#C6F432] flex items-center justify-center shadow-glow">
                 <Zap className="w-8 h-8 text-[#12141C]" />
               </div>
             </div>
@@ -239,11 +236,11 @@ export default function AuthPage() {
               transition={{ delay: 0.2 }}
               className="space-y-2"
             >
-              <h2 className="font-display font-black text-3xl md:text-4xl text-[#F6F4EE] uppercase">
-                WELCOME TO FITPRINT, {welcomeName || 'USER'}.
+              <h2 className="font-display font-bold text-3xl md:text-4xl">
+                Welcome to Fitprint, {welcomeName || 'USER'}.
               </h2>
-              <p className="text-xs font-mono text-[#C6F432] tracking-widest uppercase">
-                Initializing Your Fit Identity & Size Engine...
+              <p className="text-sm text-[#A8ABB5]">
+                Setting up your fit profile...
               </p>
             </motion.div>
           </motion.div>
@@ -251,73 +248,47 @@ export default function AuthPage() {
       </AnimatePresence>
 
       {/* ── LEFT SIDE — BRAND EXPERIENCE ───────────────────────────────────── */}
-      <div className="w-full lg:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative bg-gradient-to-br from-[#191C27] via-[#12141C] to-[#1D202C] border-b lg:border-b-0 lg:border-r border-[rgba(198,244,50,0.2)]">
-
-        {/* Ambient background grid */}
-        <div className="absolute inset-0 pointer-events-none opacity-20">
-          <div style={{
-            backgroundImage: 'linear-gradient(rgba(198,244,50,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(198,244,50,0.15) 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
-            width: '100%', height: '100%',
-          }} />
-        </div>
+      <div className="w-full lg:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-between bg-[#12141C]">
 
         {/* Logo */}
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C6F432] to-[#A8D93A] flex items-center justify-center shadow-glow">
-            <Zap className="w-5 h-5 text-[#12141C]" />
-          </div>
-          <span className="font-display font-black text-2xl text-[#F6F4EE] uppercase tracking-tight">
-            Fit<span className="text-[#C6F432]">Print</span>
-          </span>
-        </div>
+        <div className="font-display font-bold text-2xl tracking-tight">Fitprint<span className="text-[#C6F432]">.</span></div>
 
         {/* Center Editorial Headline */}
-        <div className="relative z-10 my-16 lg:my-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1D202C] border border-[#C6F432]/30 text-[#C6F432] text-xs font-mono font-bold tracking-widest uppercase">
-            <Sparkles className="w-3.5 h-3.5" /> Universal Sizing Platform
+        <div className="my-14 lg:my-auto space-y-6 max-w-lg">
+          <div className="text-sm font-semibold tracking-wide text-[#C6F432]">
+            Universal sizing platform
           </div>
 
-          <h1 className="font-display font-black text-5xl sm:text-6xl md:text-7xl leading-[0.96] text-[#F6F4EE] uppercase tracking-tight">
-            YOUR BODY.<br />
-            ONE FITPRINT.<br />
-            <span className="gradient-text">EVERY BRAND.</span>
+          <h1 className="font-display font-bold text-5xl sm:text-6xl leading-[1.05] tracking-tight">
+            Your body.<br />
+            One Fitprint.<br />
+            <span className="bg-[#C6F432] text-[#12141C] px-2 rounded-lg box-decoration-clone">Every brand.</span>
           </h1>
 
           <p className="text-[#A8ABB5] text-base md:text-lg max-w-md leading-relaxed">
-            "Create your personal fit identity and discover the right size across the brands you love."
+Create your personal fit identity and discover the right size across the brands you love.
           </p>
-
-          {/* ── PROMINENT LIVE 3D FIT INTELLIGENCE VISUALIZATION ──────────── */}
-          <AuthFitIntelligenceVisual />
-
-          {/* Floating Size Badge Indicators */}
-          <div className="flex items-center gap-3 pt-4">
-            {['XS', 'S', 'M', 'L', 'XL'].map((sz, i) => (
-              <motion.div
-                key={sz}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + i * 0.1 }}
-                className="w-10 h-10 rounded-xl bg-[#1D202C] border border-[rgba(198,244,50,0.25)] flex items-center justify-center text-xs font-mono font-bold text-[#C6F432]"
-              >
-                {sz}
-              </motion.div>
+          <ul className="space-y-3 pt-2 text-[15px] text-[#A8ABB5]">
+            {['73 Indian and global brands covered', 'One profile instead of endless size charts', 'Recommendations that explain themselves'].map(t => (
+              <li key={t} className="flex items-center gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-[#C6F432] text-[#12141C] flex items-center justify-center shrink-0"><Check className="w-3 h-3" /></span>
+                {t}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         {/* Footer info */}
-        <div className="relative z-10 flex items-center gap-3 text-xs text-[#A8ABB5] font-mono">
+        <div className="flex items-center gap-2 text-sm text-[#A8ABB5]">
           <ShieldCheck className="w-4 h-4 text-[#C6F432]" />
-          <span>Encrypted Universal Body Identity Storage</span>
+          <span>Your measurements stay on your profile.</span>
         </div>
       </div>
 
       {/* ── RIGHT SIDE — AUTH & VERIFICATION CONTAINER ─────────────────────── */}
-      <div className="w-full lg:w-1/2 p-8 sm:p-12 lg:p-16 flex items-center justify-center bg-[#12141C] relative">
+      <div className="auth-light w-full lg:w-1/2 p-5 sm:p-10 lg:p-16 flex items-center justify-center bg-[#E9E6DC]">
 
-        <div className="w-full max-w-md space-y-8 relative z-10">
+        <div className="w-full max-w-md bg-[#F6F4EE] text-[#12141C] rounded-3xl border border-[#12141C]/10 shadow-xl p-6 sm:p-9">
 
           <AnimatePresence mode="wait">
 
@@ -331,26 +302,26 @@ export default function AuthPage() {
                 className="space-y-6"
               >
                 {/* Mode Switcher Buttons */}
-                <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#191C27] border border-[rgba(198,244,50,0.25)]">
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#E9E6DC] border border-[#12141C]/10 mb-7">
                   <button
                     type="button"
                     onClick={() => { setMode('signup'); setErrorMsg(''); }}
-                    className={`py-3 rounded-xl font-display font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`py-2.5 rounded-full font-semibold text-sm transition-all cursor-pointer ${
                       mode === 'signup'
-                        ? 'bg-[#C6F432] text-[#12141C] shadow-lg'
-                        : 'text-[#A8ABB5] hover:text-[#F6F4EE]'
+                        ? 'bg-[#12141C] text-[#F6F4EE]'
+                        : 'text-[#4b4e5c] hover:text-[#12141C]'
                     }`}
                   >
-                    CREATE ACCOUNT
+                    Create account
                   </button>
 
                   <button
                     type="button"
                     onClick={() => { setMode('signin'); setErrorMsg(''); }}
-                    className={`py-3 rounded-xl font-display font-bold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                    className={`py-2.5 rounded-full font-semibold text-sm transition-all cursor-pointer ${
                       mode === 'signin'
-                        ? 'bg-[#C6F432] text-[#12141C] shadow-lg'
-                        : 'text-[#A8ABB5] hover:text-[#F6F4EE]'
+                        ? 'bg-[#12141C] text-[#F6F4EE]'
+                        : 'text-[#4b4e5c] hover:text-[#12141C]'
                     }`}
                   >
                     SIGN IN
@@ -359,10 +330,10 @@ export default function AuthPage() {
 
                 {/* Form Header */}
                 <div>
-                  <h2 className="font-display font-black text-3xl text-[#F6F4EE] uppercase mb-2">
-                    {mode === 'signup' ? 'WELCOME TO FITPRINT' : 'WELCOME BACK'}
+                  <h2 className="font-display font-bold text-3xl mb-2">
+                    {mode === 'signup' ? 'Welcome to Fitprint' : 'Welcome back'}
                   </h2>
-                  <p className="text-xs text-[#A8ABB5]">
+                  <p className="text-sm text-[#4b4e5c] mb-6">
                     {mode === 'signup'
                       ? 'Create your personal account and start building your FitPrint.'
                       : 'Your FitPrint is waiting for you.'}
@@ -371,12 +342,12 @@ export default function AuthPage() {
 
                 {/* Error Banner */}
                 {errorMsg && (
-                  <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-medium">
+                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
                     {errorMsg}
                   </div>
                 )}
 
-                {/* ── CREATE ACCOUNT FORM (100% CLEAN EMPTY PLACEHOLDERS) ─────── */}
+                {/* ── Create account FORM (100% CLEAN EMPTY PLACEHOLDERS) ─────── */}
                 {mode === 'signup' && (
                   <motion.form
                     initial={{ opacity: 0, x: 20 }}
@@ -387,8 +358,8 @@ export default function AuthPage() {
                     {/* 1. FIRST NAME & LAST NAME */}
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-mono font-bold text-[#A8ABB5] uppercase mb-2 flex items-center gap-1">
-                          <User className="w-3.5 h-3.5 text-[#C6F432]" /> First Name
+                        <label className="block text-sm font-semibold text-[#12141C] mb-2 flex items-center gap-1">
+                          <User className="w-4 h-4 text-[#2F5BFF]" /> First Name
                         </label>
                         <input
                           type="text"
@@ -400,7 +371,7 @@ export default function AuthPage() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-mono font-bold text-[#A8ABB5] uppercase mb-2">
+                        <label className="block text-sm font-semibold text-[#12141C] mb-2">
                           Last Name
                         </label>
                         <input
@@ -416,8 +387,8 @@ export default function AuthPage() {
 
                     {/* 2. EMAIL ADDRESS */}
                     <div>
-                      <label className="block text-xs font-mono font-bold text-[#A8ABB5] uppercase mb-2 flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#C6F432]" /> Email Address
+                      <label className="block text-sm font-semibold text-[#12141C] mb-2 flex items-center gap-1.5">
+                        <Mail className="w-4 h-4 text-[#2F5BFF]" /> Email Address
                       </label>
                       <input
                         type="email"
@@ -431,8 +402,8 @@ export default function AuthPage() {
 
                     {/* 3. PASSWORD */}
                     <div>
-                      <label className="block text-xs font-mono font-bold text-[#A8ABB5] uppercase mb-2 flex items-center gap-1.5">
-                        <Key className="w-3.5 h-3.5 text-[#C6F432]" /> Password
+                      <label className="block text-sm font-semibold text-[#12141C] mb-2 flex items-center gap-1.5">
+                        <Key className="w-4 h-4 text-[#2F5BFF]" /> Password
                       </label>
                       <div className="relative">
                         <input
@@ -446,7 +417,7 @@ export default function AuthPage() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(v => !v)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7d8090] hover:text-[#12141C] cursor-pointer"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -455,35 +426,35 @@ export default function AuthPage() {
                       {/* Password Strength Indicator */}
                       {password.length > 0 && (
                         <div className="mt-2 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] font-mono">
-                            <span className="text-[#A8ABB5]">Strength:</span>
-                            <span className="font-bold text-[#F6F4EE]">{strengthLabel}</span>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-[#4b4e5c]">Strength</span>
+                            <span className="font-bold">{strengthLabel}</span>
                           </div>
-                          <div className="h-1.5 w-full bg-[#191C27] rounded-full overflow-hidden flex gap-1">
-                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 1 ? strengthColor : 'bg-gray-800'}`} />
-                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 2 ? strengthColor : 'bg-gray-800'}`} />
-                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 3 ? strengthColor : 'bg-gray-800'}`} />
-                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 4 ? strengthColor : 'bg-gray-800'}`} />
+                          <div className="h-1.5 w-full bg-[#E9E6DC] rounded-full overflow-hidden flex gap-1">
+                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 1 ? strengthColor : 'bg-[#d8d4c8]'}`} />
+                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 2 ? strengthColor : 'bg-[#d8d4c8]'}`} />
+                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 3 ? strengthColor : 'bg-[#d8d4c8]'}`} />
+                            <div className={`h-full flex-1 rounded-full transition-colors ${passedRules >= 4 ? strengthColor : 'bg-[#d8d4c8]'}`} />
                           </div>
                         </div>
                       )}
 
-                      <p className="text-[11px] text-[#A8ABB5] mt-1.5 font-mono">
-                        "Use 8+ characters with uppercase, lowercase and a number."
+                      <p className="text-xs text-[#7d8090] mt-1.5">
+                        Use 8+ characters with uppercase, lowercase and a number.
                       </p>
                     </div>
 
                     {/* 4. CONFIRM PASSWORD */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="text-xs font-mono font-bold text-[#A8ABB5] uppercase flex items-center gap-1.5">
-                          <Key className="w-3.5 h-3.5 text-[#C6F432]" /> Confirm Password
+                        <label className="text-sm font-semibold text-[#12141C] flex items-center gap-1.5">
+                          <Key className="w-4 h-4 text-[#2F5BFF]" /> Confirm Password
                         </label>
                         {confirmPassword.length > 0 && (
                           <span className={`text-[10px] font-mono font-bold flex items-center gap-1 ${
-                            passwordsMatch ? 'text-[#C6F432]' : 'text-red-400'
+                            passwordsMatch ? 'text-green-700' : 'text-red-600'
                           }`}>
-                            {passwordsMatch ? <Check className="w-3 h-3 text-[#C6F432]" /> : <X className="w-3 h-3 text-red-400" />}
+                            {passwordsMatch ? <Check className="w-3 h-3 text-green-700" /> : <X className="w-3 h-3 text-red-400" />}
                             {passwordsMatch ? 'Passwords match' : 'Passwords do not match'}
                           </span>
                         )}
@@ -500,7 +471,7 @@ export default function AuthPage() {
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(v => !v)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7d8090] hover:text-[#12141C] cursor-pointer"
                         >
                           {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -514,9 +485,9 @@ export default function AuthPage() {
                         id="terms"
                         checked={agreed}
                         onChange={e => setAgreed(e.target.checked)}
-                        className="rounded border-[rgba(198,244,50,0.4)] accent-[#C6F432] cursor-pointer"
+                        className="rounded border-[rgba(198,244,50,0.4)] accent-[#12141C] cursor-pointer"
                       />
-                      <label htmlFor="terms" className="text-xs text-[#A8ABB5] cursor-pointer">
+                      <label htmlFor="terms" className="text-sm text-[#4b4e5c] cursor-pointer">
                         I agree to the Terms & Privacy Policy
                       </label>
                     </div>
@@ -524,9 +495,9 @@ export default function AuthPage() {
                     {/* 6. PRIMARY CTA */}
                     <button
                       type="submit"
-                      className="btn-primary w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl mt-4 cursor-pointer"
+                      className="btn-primary w-full py-3.5 mt-2"
                     >
-                      CREATE MY ACCOUNT →
+                      Create my account
                     </button>
                   </motion.form>
                 )}
@@ -540,8 +511,8 @@ export default function AuthPage() {
                     className="space-y-4"
                   >
                     <div>
-                      <label className="block text-xs font-mono font-bold text-[#A8ABB5] uppercase mb-2 flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#C6F432]" /> Email Address
+                      <label className="block text-sm font-semibold text-[#12141C] mb-2 flex items-center gap-1.5">
+                        <Mail className="w-4 h-4 text-[#2F5BFF]" /> Email Address
                       </label>
                       <input
                         type="email"
@@ -555,13 +526,13 @@ export default function AuthPage() {
 
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="text-xs font-mono font-bold text-[#A8ABB5] uppercase flex items-center gap-1.5">
-                          <Key className="w-3.5 h-3.5 text-[#C6F432]" /> Password
+                        <label className="text-sm font-semibold text-[#12141C] flex items-center gap-1.5">
+                          <Key className="w-4 h-4 text-[#2F5BFF]" /> Password
                         </label>
                         <button
                           type="button"
                           onClick={() => alert('Password reset link sent to your email.')}
-                          className="text-[11px] font-mono text-[#C6F432] hover:underline cursor-pointer"
+                          className="text-sm font-semibold text-[#2F5BFF] hover:underline cursor-pointer"
                         >
                           Forgot Password?
                         </button>
@@ -578,7 +549,7 @@ export default function AuthPage() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(v => !v)}
-                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#7d8090] hover:text-[#12141C] cursor-pointer"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -587,20 +558,20 @@ export default function AuthPage() {
 
                     <button
                       type="submit"
-                      className="btn-primary w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl mt-4 cursor-pointer"
+                      className="btn-primary w-full py-3.5 mt-2"
                     >
-                      SIGN IN →
+                      Sign in
                     </button>
                   </motion.form>
                 )}
 
                 {/* Divider */}
                 <div className="flex items-center gap-4 py-2">
-                  <div className="flex-1 h-[1px] bg-[rgba(198,244,50,0.2)]" />
-                  <span className="text-[10px] font-mono font-bold text-[#A8ABB5] tracking-widest uppercase">
-                    OR CONTINUE WITH
+                  <div className="flex-1 h-[1px] bg-[#12141C]/10" />
+                  <span className="text-xs font-semibold text-[#7d8090]">
+                    or
                   </span>
-                  <div className="flex-1 h-[1px] bg-[rgba(198,244,50,0.2)]" />
+                  <div className="flex-1 h-[1px] bg-[#12141C]/10" />
                 </div>
 
                 {/* Gracefully Disabled Google Sign In Button */}
@@ -608,7 +579,7 @@ export default function AuthPage() {
                   <button
                     type="button"
                     disabled
-                    className="w-full py-3.5 rounded-xl bg-[#191C27]/60 border border-[rgba(198,244,50,0.15)] text-[#A8ABB5]/60 font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-3 cursor-not-allowed opacity-75"
+                    className="w-full py-3 rounded-full bg-white border border-[#12141C]/15 text-[#7d8090] font-semibold text-sm flex items-center justify-center gap-3 cursor-not-allowed"
                   >
                     <svg className="w-4 h-4 opacity-50" viewBox="0 0 24 24">
                       <path
@@ -628,9 +599,9 @@ export default function AuthPage() {
                         d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.4-6.7-5.3L1.6 16C3.5 19.8 7.4 23 12 23z"
                       />
                     </svg>
-                    Continue with Google (Coming Soon)
+                    Continue with Google (coming soon)
                   </button>
-                  <p className="text-[10px] text-center font-mono text-[#A8ABB5]/60">
+                  <p className="text-xs text-center text-[#7d8090]">
                     Google Sign-In integration coming soon. Please use Email Sign Up above.
                   </p>
                 </div>
@@ -644,50 +615,50 @@ export default function AuthPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                className="glass-card rounded-3xl p-8 bg-[#1D202C] border border-[#C6F432]/40 space-y-6 shadow-2xl"
+                className="space-y-6"
               >
                 {/* Glowing Envelope Icon */}
                 <div className="flex justify-center">
-                  <div className="relative w-16 h-16 rounded-2xl bg-[#191C27] border border-[#C6F432]/50 flex items-center justify-center">
-                    <Mail className="w-8 h-8 text-[#C6F432] animate-pulse" />
-                    <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#C6F432] border-2 border-[#1D202C]" />
+                  <div className="relative w-16 h-16 rounded-full bg-[#C6F432] flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-[#12141C]" />
+                    
                   </div>
                 </div>
 
                 <div className="text-center space-y-2">
-                  <h2 className="font-display font-black text-3xl text-[#F6F4EE] uppercase tracking-tight">
-                    VERIFY YOUR EMAIL
+                  <h2 className="font-display font-bold text-3xl tracking-tight">
+                    Verify your email
                   </h2>
-                  <p className="text-xs text-[#A8ABB5] leading-relaxed">
-                    "Almost there. We've sent a verification link and code to your email address."
+                  <p className="text-sm text-[#4b4e5c] leading-relaxed">
+                    Almost there. We have sent a verification code to your email address.
                   </p>
                 </div>
 
                 {/* Dynamically Entered Email Display */}
-                <div className="p-3.5 rounded-xl bg-[#191C27] border border-[rgba(198,244,50,0.2)] text-center space-y-2">
-                  <span className="text-[11px] font-mono text-[#A8ABB5] uppercase block">
+                <div className="p-4 rounded-2xl bg-white border border-[#12141C]/10 text-center space-y-2">
+                  <span className="text-xs text-[#7d8090] block">
                     Verification sent to:
                   </span>
-                  <span className="text-sm font-mono font-bold text-[#C6F432]">{email || 'user@example.com'}</span>
+                  <span className="text-sm font-bold">{email || 'user@example.com'}</span>
 
                   {/* Hackathon Demo Helper Box with Auto-Fill Button */}
-                  <div className="pt-2 border-t border-[rgba(198,244,50,0.15)] flex items-center justify-between gap-2 px-2">
-                    <span className="text-[11px] font-mono text-[#F6F4EE]">
-                      ⚡ Demo Code: <strong className="text-[#C6F432]">{generatedOtp}</strong>
+                  <div className="pt-2 border-t border-[#12141C]/10 flex items-center justify-between gap-2 px-2">
+                    <span className="text-xs">
+                      Demo code: <strong>{generatedOtp}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={handleAutoFillDemoCode}
-                      className="px-2.5 py-1 rounded-lg bg-[#C6F432]/20 border border-[#C6F432]/50 text-[#C6F432] text-[10px] font-mono font-bold uppercase hover:bg-[#C6F432] hover:text-[#12141C] transition-colors cursor-pointer"
+                      className="px-3 py-1 rounded-full bg-[#C6F432] text-[#12141C] text-xs font-bold cursor-pointer"
                     >
-                      Auto-fill Code
+                      Auto-fill
                     </button>
                   </div>
                 </div>
 
                 {/* Error message */}
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs font-medium text-center">
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium text-center">
                     {errorMsg}
                   </div>
                 )}
@@ -704,31 +675,31 @@ export default function AuthPage() {
                         value={digit}
                         onChange={e => handleOtpChange(i, e.target.value)}
                         onKeyDown={e => handleOtpKeyDown(i, e)}
-                        className="w-11 h-13 text-center text-xl font-mono font-bold rounded-xl bg-[#191C27] border border-[rgba(198,244,50,0.3)] text-[#F6F4EE] focus:border-[#C6F432] focus:ring-1 focus:ring-[#C6F432] outline-none transition-all"
+                        className="w-11 h-14 text-center text-xl font-bold rounded-2xl bg-white border border-[#12141C]/20 text-[#12141C] focus:border-[#12141C] outline-none transition-all"
                       />
                     ))}
                   </div>
 
                   {/* Option B — Verification Link Notice */}
-                  <p className="text-[11px] text-[#A8ABB5] text-center leading-relaxed">
-                    "You can also verify your account using the secure link sent to your email."
+                  <p className="text-xs text-[#7d8090] text-center leading-relaxed">
+                    You can also verify your account using the secure link sent to your email.
                   </p>
 
                   {/* Resend Cooldown Timer */}
                   <div className="text-center">
                     {cooldown > 0 ? (
-                      <span className="text-xs font-mono text-[#A8ABB5]">
-                        Resend code in <strong className="text-[#C6F432]">0:{cooldown < 10 ? `0${cooldown}` : cooldown}</strong>
+                      <span className="text-sm text-[#4b4e5c]">
+                        Resend code in <strong>0:{cooldown < 10 ? `0${cooldown}` : cooldown}</strong>
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={handleResendOtp}
                         disabled={isResending}
-                        className="text-xs font-mono font-bold text-[#C6F432] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+                        className="text-sm font-semibold text-[#2F5BFF] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${isResending ? 'animate-spin' : ''}`} />
-                        Didn't receive anything? RESEND CODE
+                        Didn't receive anything? Resend code
                       </button>
                     )}
                   </div>
@@ -738,15 +709,15 @@ export default function AuthPage() {
                     type="submit"
                     className="btn-primary w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl cursor-pointer"
                   >
-                    VERIFY EMAIL →
+                    Verify email
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setStep('form')}
-                    className="w-full text-center text-xs font-mono text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer"
+                    className="w-full text-center text-xs font-mono text-[#7d8090] hover:text-[#12141C] cursor-pointer"
                   >
-                    ← Back to Sign Up
+                    ← Back to sign up
                   </button>
                 </form>
               </motion.div>
@@ -758,31 +729,31 @@ export default function AuthPage() {
                 key="step-verified"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="glass-card rounded-3xl p-8 bg-[#1D202C] border border-[#C6F432] text-center space-y-6 shadow-2xl"
+                className="text-center space-y-6"
               >
-                <div className="w-16 h-16 rounded-full bg-[#C6F432]/20 border border-[#C6F432] flex items-center justify-center mx-auto">
-                  <Check className="w-8 h-8 text-[#C6F432]" />
+                <div className="w-16 h-16 rounded-full bg-[#C6F432] flex items-center justify-center mx-auto">
+                  <Check className="w-8 h-8 text-[#12141C]" />
                 </div>
 
                 <div className="space-y-2">
-                  <h2 className="font-display font-black text-3xl text-[#F6F4EE] uppercase tracking-tight flex items-center justify-center gap-2">
-                    ✓ EMAIL VERIFIED
+                  <h2 className="font-display font-bold text-3xl tracking-tight">
+                    Email verified
                   </h2>
-                  <p className="text-sm font-mono font-bold text-[#C6F432]">
-                    "Your FitPrint identity is ready."
+                  <p className="text-sm font-semibold text-[#2F5BFF]">
+                    Your Fitprint identity is ready.
                   </p>
                 </div>
 
-                <p className="text-xs text-[#A8ABB5] leading-relaxed max-w-sm mx-auto">
-                  "You can now build your personal fit profile and discover your size across brands."
+                <p className="text-sm text-[#4b4e5c] leading-relaxed max-w-sm mx-auto">
+                  You can now build your personal fit profile and discover your size across brands.
                 </p>
 
                 <button
                   type="button"
                   onClick={handleEnterFitPrint}
-                  className="btn-primary w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider shadow-2xl cursor-pointer flex items-center justify-center gap-2"
+                  className="btn-primary w-full py-3.5"
                 >
-                  ENTER FITPRINT →
+                  Enter Fitprint
                 </button>
               </motion.div>
             )}

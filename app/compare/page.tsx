@@ -71,7 +71,7 @@ export default function ComparePage() {
   const selectedBrands = selectedBrandIds.map(id => brandById[id]).filter(Boolean);
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-6 relative overflow-hidden bg-[#050505] text-white">
+    <div className="min-h-screen pt-24 pb-20 px-6 relative overflow-hidden bg-[#12141C] text-white">
       {/* Background glow decorations */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-[#2F5BFF]/10 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-purple-600/10 blur-[140px] pointer-events-none" />

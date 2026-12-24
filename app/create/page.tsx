@@ -452,7 +452,7 @@ export default function CreateFitPrintPage() {
             <div className="relative w-32 h-32 mb-10 flex items-center justify-center">
               <div className="absolute inset-0 rounded-full border border-[#7C9BFF]/20 animate-ping" />
               <div className="absolute inset-3 rounded-full border border-[#7C9BFF]/30 animate-spin" style={{ animationDuration: '3s' }} />
-              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#7C9BFF] to-[#4A90A4] flex items-center justify-center shadow-[0_0_40px_rgba(102,184,201,0.35)]">
+              <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#7C9BFF] to-[#2F5BFF] flex items-center justify-center shadow-[0_0_40px_rgba(47,91,255,0.35)]">
                 <Cpu className="w-9 h-9 text-[#12141C] animate-pulse" />
               </div>
             </div>
@@ -506,8 +506,8 @@ export default function CreateFitPrintPage() {
             onClick={() => setActiveMethod('ai')}
             className={`relative p-7 sm:p-9 rounded-3xl border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between overflow-hidden min-h-[320px] ${
               activeMethod === 'ai'
-                ? 'bg-[#0F1A1E] border-[#7C9BFF] shadow-[0_0_50px_rgba(102,184,201,0.18)] scale-[1.01]'
-                : 'bg-[#0D1518] border-[rgba(102,184,201,0.15)] hover:border-[#7C9BFF]/40 hover:scale-[1.005]'
+                ? 'bg-[#0F1A1E] border-[#7C9BFF] shadow-[0_0_50px_rgba(47,91,255,0.18)] scale-[1.01]'
+                : 'bg-[#0D1518] border-[rgba(47,91,255,0.15)] hover:border-[#7C9BFF]/40 hover:scale-[1.005]'
             }`}
           >
             <AIScanVisual />
@@ -538,7 +538,7 @@ export default function CreateFitPrintPage() {
             <div className="relative z-10 mt-6">
               <div className={`w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-300 ${
                 activeMethod === 'ai'
-                  ? 'bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_20px_rgba(102,184,201,0.3)]'
+                  ? 'bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_20px_rgba(47,91,255,0.3)]'
                   : 'bg-[#7C9BFF]/10 text-[#7C9BFF] border border-[#7C9BFF]/30 hover:bg-[#7C9BFF]/20'
               }`}>
                 START LIVE SCAN <ArrowRight className="w-3.5 h-3.5" />
@@ -586,7 +586,7 @@ export default function CreateFitPrintPage() {
             <div className="mt-6">
               <div className={`w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-300 ${
                 activeMethod === 'manual'
-                  ? 'bg-gradient-to-r from-[#C6F432] to-[#A8D93A] text-[#12141C] shadow-[0_0_20px_rgba(198,244,50,0.3)]'
+                  ? 'bg-gradient-to-r from-[#C6F432] to-[#C6F432] text-[#12141C] shadow-[0_0_20px_rgba(198,244,50,0.3)]'
                   : 'bg-[#C6F432]/10 text-[#C6F432] border border-[#C6F432]/30 hover:bg-[#C6F432]/20'
               }`}>
                 ENTER MEASUREMENTS <ArrowRight className="w-3.5 h-3.5" />
@@ -641,7 +641,7 @@ export default function CreateFitPrintPage() {
                 </div>
                 <Link
                   href="/ai-analysis"
-                  className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-sm font-bold uppercase tracking-wider bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_30px_rgba(102,184,201,0.25)] hover:shadow-[0_0_50px_rgba(102,184,201,0.4)] hover:scale-[1.02] transition-all"
+                  className="inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl text-sm font-bold uppercase tracking-wider bg-[#7C9BFF] text-[#0C1418] shadow-[0_0_30px_rgba(47,91,255,0.25)] hover:shadow-[0_0_50px_rgba(47,91,255,0.4)] hover:scale-[1.02] transition-all"
                 >
                   START LIVE SCAN <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -1145,7 +1145,7 @@ export default function CreateFitPrintPage() {
                       {/* ── SUBMIT CTA BUTTON ─────────────────────────────── */}
                       <button
                         type="submit"
-                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-gradient-to-r from-[#C6F432] to-[#A8D93A] text-[#12141C] shadow-[0_0_30px_rgba(198,244,50,0.25)] hover:shadow-[0_0_50px_rgba(198,244,50,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
+                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-gradient-to-r from-[#C6F432] to-[#C6F432] text-[#12141C] shadow-[0_0_30px_rgba(198,244,50,0.25)] hover:shadow-[0_0_50px_rgba(198,244,50,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
                       >
                         <Cpu className="w-4 h-4" />
                         ANALYZE MEASUREMENTS & DETECT BODY PROFILE

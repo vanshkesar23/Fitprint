@@ -26,7 +26,7 @@ export default function DashboardPage() {
   const bodyProf = profile?.bodyProfile || 'Balanced Athletic';
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#0A0A0A] text-white">
+    <div className="min-h-screen pt-24 pb-20 px-6 relative bg-[#12141C] text-white">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}

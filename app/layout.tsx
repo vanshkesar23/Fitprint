@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { FitPrintProvider } from '@/lib/context';
 import Navbar from '@/components/Navbar';
-import ParticleField from '@/components/ParticleField';
 import AuthGuard from '@/components/AuthGuard';
 
 export const metadata: Metadata = {
@@ -26,12 +25,6 @@ export default function RootLayout({
       <body className="antialiased">
         <FitPrintProvider>
           <AuthGuard>
-            {/* Static dark background */}
-            <div className="animated-bg" />
-
-            {/* Live particle field — runs behind everything */}
-            <ParticleField />
-
             <Navbar />
             <main className="relative z-10">{children}</main>
           </AuthGuard>
