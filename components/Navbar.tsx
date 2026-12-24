@@ -39,7 +39,7 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#12141C]/92 backdrop-blur-md border-b border-white/10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="font-display font-bold text-xl tracking-tight text-[#F6F4EE]">
-          Fitprint<span className="text-[#C6F432]">.</span>
+          Fitprint<span className="text-[#FF6B35]">.</span>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7">
@@ -48,7 +48,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className={`text-sm font-medium transition-colors ${
-                isActive(link.href) ? 'text-[#C6F432]' : 'text-[#A8ABB5] hover:text-[#F6F4EE]'
+                isActive(link.href) ? 'text-[#FF6B35]' : 'text-[#A8ABB5] hover:text-[#F6F4EE]'
               }`}
             >
               {link.label}
@@ -61,9 +61,9 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen(v => !v)}
-                className="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full border border-white/15 hover:border-[#C6F432]/60 transition-colors cursor-pointer"
+                className="flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full border border-white/15 hover:border-[#FF6B35]/60 transition-colors cursor-pointer"
               >
-                <span className="w-7 h-7 rounded-full bg-[#C6F432] flex items-center justify-center text-xs font-bold text-[#12141C]">
+                <span className="w-7 h-7 rounded-full bg-[#FF6B35] flex items-center justify-center text-xs font-bold text-[#12141C]">
                   {user.name[0]?.toUpperCase() || 'U'}
                 </span>
                 <span className="text-sm font-semibold text-[#F6F4EE]">{user.name}</span>
@@ -79,11 +79,11 @@ export default function Navbar() {
                     </div>
                     <Link href="/profile" onClick={() => setUserMenuOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#F6F4EE] hover:bg-[#1D202C]">
-                      <User className="w-4 h-4 text-[#C6F432]" /> Profile
+                      <User className="w-4 h-4 text-[#FF6B35]" /> Profile
                     </Link>
                     <Link href="/dashboard" onClick={() => setUserMenuOpen(false)}
                       className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#F6F4EE] hover:bg-[#1D202C]">
-                      <span className="w-4 h-4 rounded-full bg-[#C6F432] inline-block" /> My Fitprint
+                      <span className="w-4 h-4 rounded-full bg-[#FF6B35] inline-block" /> My Fitprint
                     </Link>
                     <button onClick={handleLogout}
                       className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-sm font-semibold text-red-400 hover:bg-red-950/40 cursor-pointer">
@@ -117,7 +117,7 @@ export default function Navbar() {
               href={link.href}
               onClick={() => setMobileOpen(false)}
               className={`block px-3 py-2.5 rounded-xl text-base font-medium ${
-                isActive(link.href) ? 'text-[#C6F432]' : 'text-[#F6F4EE]'
+                isActive(link.href) ? 'text-[#FF6B35]' : 'text-[#F6F4EE]'
               }`}
             >
               {link.label}

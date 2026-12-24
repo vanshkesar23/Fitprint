@@ -23,7 +23,7 @@ export default function Hero3D() {
     let t = 0;
 
     // ── PARTICLE FIELD ────────────────────────────────────────────────────────
-    const COLORS = ['#4A90A4', '#7C9BFF', '#C6F432', '#2F5BFF', '#7D6B9E', '#C6F432'];
+    const COLORS = ['#4A90A4', '#7C9BFF', '#FF6B35', '#2F5BFF', '#7D6B9E', '#FF6B35'];
     interface Particle {
       x: number; y: number; vx: number; vy: number;
       r: number; color: string; alpha: number; life: number;
@@ -40,8 +40,8 @@ export default function Hero3D() {
     // ── DATA NODES ────────────────────────────────────────────────────────────
     const nodes = [
       { label: 'Chest: 98cm',   angle: -30, radius: 200, color: '#7C9BFF', dotR: 3.5 },
-      { label: 'Waist: 82cm',   angle: 20,  radius: 195, color: '#C6F432', dotR: 3.5 },
-      { label: 'Shoulders: 46cm', angle: -90, radius: 210, color: '#C6F432', dotR: 3.5 },
+      { label: 'Waist: 82cm',   angle: 20,  radius: 195, color: '#FF6B35', dotR: 3.5 },
+      { label: 'Shoulders: 46cm', angle: -90, radius: 210, color: '#FF6B35', dotR: 3.5 },
       { label: 'Hips: 100cm',   angle: 60,  radius: 200, color: '#7D6B9E', dotR: 3.5 },
     ];
 
@@ -49,8 +49,8 @@ export default function Hero3D() {
     const badges = [
       { label: 'XS', ang: 0,   r: 170, color: '#4A90A4' },
       { label: 'S',  ang: 72,  r: 188, color: '#7C9BFF' },
-      { label: 'M',  ang: 144, r: 175, color: '#C6F432' },
-      { label: 'L',  ang: 216, r: 185, color: '#C6F432' },
+      { label: 'M',  ang: 144, r: 175, color: '#FF6B35' },
+      { label: 'L',  ang: 216, r: 185, color: '#FF6B35' },
       { label: 'XL', ang: 288, r: 172, color: '#2F5BFF' },
     ];
 
@@ -228,7 +228,7 @@ export default function Hero3D() {
       // ── AMBIENT GLOW BEHIND FIGURE ────────────────────────────────────────
       const glowR = ctx.createRadialGradient(cx, cy, 0, cx, cy, 200 * scale);
       glowR.addColorStop(0, 'rgba(47,91,255,0.18)');
-      glowR.addColorStop(0.5, 'rgba(198,244,50,0.08)');
+      glowR.addColorStop(0.5, 'rgba(255,107,53,0.08)');
       glowR.addColorStop(1, 'transparent');
       ctx.fillStyle = glowR;
       ctx.beginPath(); ctx.arc(cx, cy, 220 * scale, 0, Math.PI * 2); ctx.fill();
@@ -267,7 +267,7 @@ export default function Hero3D() {
       // ── ORBITING ELLIPSES ─────────────────────────────────────────────────
       const orbits = [
         { rx: 160, ry: 85, speed: 0.003, color: 'rgba(47,91,255,0.12)', dash: true },
-        { rx: 200, ry: 105, speed: -0.002, color: 'rgba(198,244,50,0.08)', dash: false },
+        { rx: 200, ry: 105, speed: -0.002, color: 'rgba(255,107,53,0.08)', dash: false },
         { rx: 240, ry: 125, speed: 0.0015, color: 'rgba(255,45,120,0.06)', dash: true },
       ];
       orbits.forEach(orb => {
@@ -312,13 +312,13 @@ export default function Hero3D() {
       if (scanLineY > cy - 160 * scale && scanLineY < cy + 160 * scale) {
         const scanGrad = ctx.createLinearGradient(cx - 80 * scale, 0, cx + 80 * scale, 0);
         scanGrad.addColorStop(0, 'transparent');
-        scanGrad.addColorStop(0.3, 'rgba(198,244,50,0.7)');
-        scanGrad.addColorStop(0.5, 'rgba(198,244,50,1)');
-        scanGrad.addColorStop(0.7, 'rgba(198,244,50,0.7)');
+        scanGrad.addColorStop(0.3, 'rgba(255,107,53,0.7)');
+        scanGrad.addColorStop(0.5, 'rgba(255,107,53,1)');
+        scanGrad.addColorStop(0.7, 'rgba(255,107,53,0.7)');
         scanGrad.addColorStop(1, 'transparent');
         ctx.strokeStyle = scanGrad;
         ctx.lineWidth = 1.5;
-        ctx.shadowBlur = 15; ctx.shadowColor = '#C6F432';
+        ctx.shadowBlur = 15; ctx.shadowColor = '#FF6B35';
         ctx.beginPath();
         ctx.moveTo(cx - 80 * scale, scanLineY);
         ctx.lineTo(cx + 80 * scale, scanLineY);
@@ -327,9 +327,9 @@ export default function Hero3D() {
 
         // Scan glow area
         const scanHalo = ctx.createLinearGradient(0, scanLineY - 8, 0, scanLineY + 8);
-        scanHalo.addColorStop(0, 'rgba(198,244,50,0)');
-        scanHalo.addColorStop(0.5, 'rgba(198,244,50,0.06)');
-        scanHalo.addColorStop(1, 'rgba(198,244,50,0)');
+        scanHalo.addColorStop(0, 'rgba(255,107,53,0)');
+        scanHalo.addColorStop(0.5, 'rgba(255,107,53,0.06)');
+        scanHalo.addColorStop(1, 'rgba(255,107,53,0)');
         ctx.fillStyle = scanHalo;
         ctx.fillRect(cx - 85 * scale, scanLineY - 8, 170 * scale, 16);
       }
@@ -337,9 +337,9 @@ export default function Hero3D() {
       // ── MEASUREMENT INDICATOR LINES ───────────────────────────────────────
       const measurements = [
         { y: -70, label: 'Shoulders', color: '#2F5BFF' },
-        { y: -25, label: 'Chest',     color: '#C6F432' },
+        { y: -25, label: 'Chest',     color: '#FF6B35' },
         { y: 30,  label: 'Waist',     color: '#FF2D78' },
-        { y: 75,  label: 'Hips',      color: '#C6F432' },
+        { y: 75,  label: 'Hips',      color: '#FF6B35' },
       ];
 
       measurements.forEach(m => {
@@ -456,7 +456,7 @@ export default function Hero3D() {
         transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
       >
         <div className="w-[540px] h-[540px] rounded-full"
-          style={{ border: '1px dashed rgba(198,244,50,0.06)' }} />
+          style={{ border: '1px dashed rgba(255,107,53,0.06)' }} />
       </motion.div>
 
       {/* Corner brackets */}
@@ -472,7 +472,7 @@ export default function Hero3D() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5 + i * 0.1 }}
           className={`absolute w-8 h-8 ${cls} pointer-events-none`}
-          style={{ borderColor: 'rgba(198,244,50,0.3)' }}
+          style={{ borderColor: 'rgba(255,107,53,0.3)' }}
         />
       ))}
 

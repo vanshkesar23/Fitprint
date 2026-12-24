@@ -8,6 +8,7 @@
   --ink: #12141C;
   --ink-2: #191C27;
   --ink-3: #1D202C;
+  --accent: #FF6B35;
   --lime: #C6F432;
   --blue: #2F5BFF;
   --beige: #E9E6DC;
@@ -30,16 +31,16 @@ h1, h2, h3, h4, h5, .font-display {
   font-family: 'Space Grotesk', 'DM Sans', sans-serif;
   letter-spacing: -0.02em;
 }
-::selection { background: var(--lime); color: var(--ink); }
+::selection { background: var(--accent); color: var(--ink); }
 a { text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--ink); }
 ::-webkit-scrollbar-thumb { background: #3a3f52; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(198,244,50,.5); border-radius: 2px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,107,53,.5); border-radius: 2px; }
 
 /* Flat background, no particles/grid clutter */
 .animated-bg { position: fixed; inset: 0; z-index: -1; background: var(--ink); }
@@ -53,18 +54,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 12px 36px rgba(0,0,0,.28);
   transition: border-color .25s ease, transform .25s ease;
 }
-.glass-card:hover { border-color: rgba(198,244,50,.45); }
+.glass-card:hover { border-color: rgba(255,107,53,.45); }
 
 /* Pill buttons, portfolio style */
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  background: var(--lime); color: var(--ink);
-  border: 1px solid var(--lime); border-radius: 999px;
+  background: var(--accent); color: var(--ink);
+  border: 1px solid var(--accent); border-radius: 999px;
   font-weight: 700; font-size: .9rem; letter-spacing: 0; text-transform: none;
   transition: transform .2s ease, background .2s ease;
   cursor: pointer;
 }
-.btn-primary:hover { background: #d8f77a; transform: translateY(-1px); }
+.btn-primary:hover { background: #ff8a5f; transform: translateY(-1px); }
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   background: transparent; color: var(--offwhite);
@@ -73,7 +74,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: border-color .2s ease, background .2s ease;
   cursor: pointer;
 }
-.btn-ghost:hover { border-color: var(--lime); background: rgba(198,244,50,.06); }
+.btn-ghost:hover { border-color: var(--accent); background: rgba(255,107,53,.06); }
 
 /* Inputs on dark surfaces */
 .input-glass {
@@ -85,31 +86,31 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: border-color .2s ease, box-shadow .2s ease;
 }
 .input-glass::placeholder { color: #7d8090; }
-.input-glass:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(198,244,50,.18); }
+.input-glass:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,53,.18); }
 
 /* Inputs inside the light auth card */
 .auth-light .input-glass {
   background: #fff; border-color: rgba(18,20,28,.16); color: var(--ink);
 }
 .auth-light .input-glass::placeholder { color: #9a9daa; }
-.auth-light .input-glass:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(198,244,50,.45); }
+.auth-light .input-glass:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(255,107,53,.45); }
 
-.gradient-text { color: var(--lime); }
+.gradient-text { color: var(--accent); }
 .badge-neon {
-  background: rgba(198,244,50,.12); border: 1px solid rgba(198,244,50,.35);
+  background: rgba(255,107,53,.12); border: 1px solid rgba(255,107,53,.35);
   color: var(--offwhite); border-radius: 999px;
 }
-.shadow-glow { box-shadow: 0 10px 30px rgba(198,244,50,.18); }
+.shadow-glow { box-shadow: 0 10px 30px rgba(255,107,53,.18); }
 
 .spinner {
-  border: 2px solid rgba(198,244,50,.3); border-top-color: var(--lime);
+  border: 2px solid rgba(255,107,53,.3); border-top-color: var(--accent);
   border-radius: 50%; animation: spin .8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
 .scan-line {
   position: absolute; left: 0; width: 100%; height: 2px;
-  background: var(--lime); box-shadow: 0 0 12px rgba(198,244,50,.7);
+  background: var(--accent); box-shadow: 0 0 12px rgba(255,107,53,.7);
 }
 
 /* Light sections */

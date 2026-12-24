@@ -57,7 +57,7 @@ export default function AuthPage() {
       strengthColor = 'bg-amber-500';
     } else {
       strengthLabel = 'Strong';
-      strengthColor = 'bg-[#C6F432]';
+      strengthColor = 'bg-[#FF6B35]';
     }
   }
 
@@ -224,8 +224,8 @@ export default function AuthPage() {
             className="fixed inset-0 z-[10000] bg-[#12141C] flex flex-col items-center justify-center p-6 text-center"
           >
             <div className="relative w-24 h-24 mb-8 flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border-2 border-[#C6F432]/30 animate-ping" />
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#C6F432] to-[#C6F432] flex items-center justify-center shadow-glow">
+              <div className="absolute inset-0 rounded-full border-2 border-[#FF6B35]/30 animate-ping" />
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#FF6B35] to-[#FF6B35] flex items-center justify-center shadow-glow">
                 <Zap className="w-8 h-8 text-[#12141C]" />
               </div>
             </div>
@@ -251,18 +251,18 @@ export default function AuthPage() {
       <div className="w-full lg:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-between bg-[#12141C]">
 
         {/* Logo */}
-        <div className="font-display font-bold text-2xl tracking-tight">Fitprint<span className="text-[#C6F432]">.</span></div>
+        <div className="font-display font-bold text-2xl tracking-tight">Fitprint<span className="text-[#FF6B35]">.</span></div>
 
         {/* Center Editorial Headline */}
         <div className="my-14 lg:my-auto space-y-6 max-w-lg">
-          <div className="text-sm font-semibold tracking-wide text-[#C6F432]">
+          <div className="text-sm font-semibold tracking-wide text-[#FF6B35]">
             Universal sizing platform
           </div>
 
           <h1 className="font-display font-bold text-5xl sm:text-6xl leading-[1.05] tracking-tight">
             Your body.<br />
             One Fitprint.<br />
-            <span className="bg-[#C6F432] text-[#12141C] px-2 rounded-lg box-decoration-clone">Every brand.</span>
+            <span className="bg-[#FF6B35] text-[#12141C] px-2 rounded-lg box-decoration-clone">Every brand.</span>
           </h1>
 
           <p className="text-[#A8ABB5] text-base md:text-lg max-w-md leading-relaxed">
@@ -280,7 +280,7 @@ Create your personal fit identity and discover the right size across the brands 
 
         {/* Footer info */}
         <div className="flex items-center gap-2 text-sm text-[#A8ABB5]">
-          <ShieldCheck className="w-4 h-4 text-[#C6F432]" />
+          <ShieldCheck className="w-4 h-4 text-[#FF6B35]" />
           <span>Your measurements stay on your profile.</span>
         </div>
       </div>
@@ -485,7 +485,7 @@ Create your personal fit identity and discover the right size across the brands 
                         id="terms"
                         checked={agreed}
                         onChange={e => setAgreed(e.target.checked)}
-                        className="rounded border-[rgba(198,244,50,0.4)] accent-[#12141C] cursor-pointer"
+                        className="rounded border-[rgba(255,107,53,0.4)] accent-[#12141C] cursor-pointer"
                       />
                       <label htmlFor="terms" className="text-sm text-[#4b4e5c] cursor-pointer">
                         I agree to the Terms & Privacy Policy
@@ -619,7 +619,7 @@ Create your personal fit identity and discover the right size across the brands 
               >
                 {/* Glowing Envelope Icon */}
                 <div className="flex justify-center">
-                  <div className="relative w-16 h-16 rounded-full bg-[#C6F432] flex items-center justify-center">
+                  <div className="relative w-16 h-16 rounded-full bg-[#FF6B35] flex items-center justify-center">
                     <Mail className="w-8 h-8 text-[#12141C]" />
                     
                   </div>
@@ -649,7 +649,7 @@ Create your personal fit identity and discover the right size across the brands 
                     <button
                       type="button"
                       onClick={handleAutoFillDemoCode}
-                      className="px-3 py-1 rounded-full bg-[#C6F432] text-[#12141C] text-xs font-bold cursor-pointer"
+                      className="px-3 py-1 rounded-full bg-[#FF6B35] text-[#12141C] text-xs font-bold cursor-pointer"
                     >
                       Auto-fill
                     </button>

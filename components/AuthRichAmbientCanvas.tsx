@@ -42,7 +42,7 @@ export default function AuthRichAmbientCanvas() {
       vx: (Math.random() - 0.5) * 0.3,
       vy: (Math.random() - 0.5) * 0.3,
       radius: Math.random() * 2 + 1,
-      color: ['#C6F432', '#C6F432', '#C6F432', '#7C9BFF'][Math.floor(Math.random() * 4)],
+      color: ['#FF6B35', '#FF6B35', '#FF6B35', '#7C9BFF'][Math.floor(Math.random() * 4)],
     }));
 
     // ── 2. FLOATING MINI SIZING LABELS (XS, S, M, L, XL, XXL) ──────────────
@@ -95,7 +95,7 @@ export default function AuthRichAmbientCanvas() {
         ctx.translate(ret.cx + mouseX * 0.2, ret.cy + mouseY * 0.2);
         ctx.rotate(time * (idx === 0 ? 0.15 : -0.1));
 
-        ctx.strokeStyle = 'rgba(198, 244, 50, 0.08)';
+        ctx.strokeStyle = 'rgba(255, 107, 53, 0.08)';
         ctx.lineWidth = 1;
 
         // Circle ring
@@ -121,7 +121,7 @@ export default function AuthRichAmbientCanvas() {
 
       // ── B. BIOMETRIC WAVEFORM SCANNER (Bottom) ────────────────────────────
       ctx.save();
-      ctx.strokeStyle = 'rgba(198, 244, 50, 0.12)';
+      ctx.strokeStyle = 'rgba(255, 107, 53, 0.12)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       const waveY = height * 0.92;
@@ -154,7 +154,7 @@ export default function AuthRichAmbientCanvas() {
           if (dist < 130) {
             const alpha = (1 - dist / 130) * 0.12;
             ctx.save();
-            ctx.strokeStyle = `rgba(198, 244, 50, ${alpha})`;
+            ctx.strokeStyle = `rgba(255, 107, 53, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(nx, ny);
@@ -189,8 +189,8 @@ export default function AuthRichAmbientCanvas() {
 
         ctx.save();
         ctx.font = `bold ${Math.round(11 * lbl.scale)}px "Space Grotesk", font-mono, sans-serif`;
-        ctx.fillStyle = 'rgba(198, 244, 50, 0.25)';
-        ctx.strokeStyle = 'rgba(198, 244, 50, 0.15)';
+        ctx.fillStyle = 'rgba(255, 107, 53, 0.25)';
+        ctx.strokeStyle = 'rgba(255, 107, 53, 0.15)';
         ctx.lineWidth = 1;
         ctx.strokeText(lbl.size, lx, ly);
         ctx.fillText(lbl.size, lx, ly);
@@ -204,11 +204,11 @@ export default function AuthRichAmbientCanvas() {
 
         ctx.save();
         ctx.font = 'bold 9px "Space Grotesk", font-mono, sans-serif';
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(198, 244, 50, 0.35)' : 'rgba(102, 184, 201, 0.35)';
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 107, 53, 0.35)' : 'rgba(102, 184, 201, 0.35)';
         ctx.fillText(`▪ ${item.text}`, tx, ty);
 
         // Small measurement bracket
-        ctx.strokeStyle = 'rgba(198, 244, 50, 0.2)';
+        ctx.strokeStyle = 'rgba(255, 107, 53, 0.2)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(tx - 6, ty - 8); ctx.lineTo(tx - 10, ty - 8); ctx.lineTo(tx - 10, ty + 4); ctx.lineTo(tx - 6, ty + 4);
@@ -248,33 +248,33 @@ export default function AuthRichAmbientCanvas() {
       {/* ── 4 CORNER ANIMATED HUD ELEMENTS ───────────────────────────────── */}
 
       {/* Top-Left HUD */}
-      <div className="absolute top-6 left-6 hidden lg:flex flex-col gap-1 font-mono text-[10px] text-[#C6F432]/50 pointer-events-none">
+      <div className="absolute top-6 left-6 hidden lg:flex flex-col gap-1 font-mono text-[10px] text-[#FF6B35]/50 pointer-events-none">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C6F432] animate-ping" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B35] animate-ping" />
           <span>[ SYS_VER: 2.4.0 ]</span>
         </div>
         <span>FIT ENGINE: ONLINE</span>
-        <div className="w-16 h-[1px] bg-[#C6F432]/30 mt-1" />
+        <div className="w-16 h-[1px] bg-[#FF6B35]/30 mt-1" />
       </div>
 
       {/* Top-Right HUD */}
-      <div className="absolute top-6 right-6 hidden lg:flex flex-col items-end gap-1 font-mono text-[10px] text-[#C6F432]/50 pointer-events-none">
+      <div className="absolute top-6 right-6 hidden lg:flex flex-col items-end gap-1 font-mono text-[10px] text-[#FF6B35]/50 pointer-events-none">
         <div className="flex items-center gap-2">
           <span>[ LATENCY: 12ms ]</span>
           <span className="w-1.5 h-1.5 rounded-full bg-[#7C9BFF]" />
         </div>
         <span>NEURAL MATRIX SYNCED</span>
-        <div className="w-16 h-[1px] bg-[#C6F432]/30 mt-1" />
+        <div className="w-16 h-[1px] bg-[#FF6B35]/30 mt-1" />
       </div>
 
       {/* Bottom-Left HUD */}
       <div className="absolute bottom-6 left-6 hidden lg:flex flex-col gap-1 font-mono text-[10px] text-[#A8ABB5]/40 pointer-events-none">
         <span>● LIVE PROPORTION STREAM</span>
         <div className="flex gap-1 items-end h-3">
-          <span className="w-1 bg-[#C6F432]/50 animate-pulse h-2" />
-          <span className="w-1 bg-[#C6F432]/50 animate-pulse h-3" />
-          <span className="w-1 bg-[#C6F432]/50 animate-pulse h-1" />
-          <span className="w-1 bg-[#C6F432]/50 animate-pulse h-2.5" />
+          <span className="w-1 bg-[#FF6B35]/50 animate-pulse h-2" />
+          <span className="w-1 bg-[#FF6B35]/50 animate-pulse h-3" />
+          <span className="w-1 bg-[#FF6B35]/50 animate-pulse h-1" />
+          <span className="w-1 bg-[#FF6B35]/50 animate-pulse h-2.5" />
         </div>
       </div>
 

@@ -41,13 +41,13 @@ export default function HomePage() {
       <section className="pt-32 pb-20 sm:pt-40 sm:pb-28">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-            <p className="text-sm font-semibold tracking-wide text-[#C6F432] mb-5">
+            <p className="text-sm font-semibold tracking-wide text-[#FF6B35] mb-5">
               Personal sizing, without the guesswork
             </p>
             <h1 className="font-display font-bold text-5xl sm:text-6xl xl:text-7xl leading-[1.02] tracking-tight">
               One body.<br />
               Every brand.<br />
-              <span className="bg-[#C6F432] text-[#12141C] px-2 rounded-lg box-decoration-clone">The right fit.</span>
+              <span className="bg-[#FF6B35] text-[#12141C] px-2 rounded-lg box-decoration-clone">The right fit.</span>
             </h1>
             <p className="mt-6 text-lg text-[#A8ABB5] leading-relaxed max-w-md">
               Fitprint creates one personal size profile and translates it into the right size across the brands you shop.
@@ -76,8 +76,8 @@ export default function HomePage() {
           >
             <div className="rounded-3xl bg-[#191C27] border border-white/10 p-6 sm:p-8 rotate-1 shadow-2xl">
               <div className="flex items-center justify-between mb-6">
-                <span className="font-display font-bold text-lg">Your Fitprint<span className="text-[#C6F432]">.</span></span>
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#C6F432] text-[#12141C]">Example</span>
+                <span className="font-display font-bold text-lg">Your Fitprint<span className="text-[#FF6B35]">.</span></span>
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FF6B35] text-[#12141C]">Example</span>
               </div>
               <div className="space-y-3">
                 {exampleRows.map(row => (
@@ -86,7 +86,7 @@ export default function HomePage() {
                       <div className="font-semibold">{row.brand}</div>
                       <div className="text-xs text-[#A8ABB5]">{row.note}</div>
                     </div>
-                    <span className="font-display font-bold text-xl w-11 h-11 rounded-full border border-[#C6F432]/50 text-[#C6F432] flex items-center justify-center">
+                    <span className="font-display font-bold text-xl w-11 h-11 rounded-full border border-[#FF6B35]/50 text-[#FF6B35] flex items-center justify-center">
                       {row.size}
                     </span>
                   </div>
@@ -107,7 +107,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map(s => (
             <div key={s.label}>
-              <div className="font-display font-bold text-4xl sm:text-5xl">{s.value}<span className="text-[#C6F432]">.</span></div>
+              <div className="font-display font-bold text-4xl sm:text-5xl">{s.value}<span className="text-[#FF6B35]">.</span></div>
               <div className="mt-1 text-sm text-[#A8ABB5]">{s.label}</div>
             </div>
           ))}
@@ -138,12 +138,12 @@ export default function HomePage() {
       {/* How it works — dark steps */}
       <section id="how-it-works" className="py-20 sm:py-28 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <p className="text-sm font-semibold tracking-wide text-[#C6F432] mb-4">How it works</p>
+          <p className="text-sm font-semibold tracking-wide text-[#FF6B35] mb-4">How it works</p>
           <h2 className="font-display font-bold text-4xl sm:text-5xl leading-tight">Four steps. No guesswork.</h2>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {steps.map((s, i) => (
               <div key={s.title} className="rounded-3xl bg-[#191C27] border border-white/10 p-7">
-                <div className="w-10 h-10 rounded-full bg-[#C6F432] text-[#12141C] font-display font-bold flex items-center justify-center mb-8">
+                <div className="w-10 h-10 rounded-full bg-[#FF6B35] text-[#12141C] font-display font-bold flex items-center justify-center mb-8">
                   {i + 1}
                 </div>
                 <h3 className="font-display font-bold text-xl mb-2">{s.title}</h3>
@@ -173,7 +173,7 @@ export default function HomePage() {
 
       <footer className="py-10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <span className="font-display font-bold text-lg">Fitprint<span className="text-[#C6F432]">.</span></span>
+          <span className="font-display font-bold text-lg">Fitprint<span className="text-[#FF6B35]">.</span></span>
           <div className="flex gap-6 text-sm text-[#A8ABB5]">
             <Link href="/create" className="hover:text-[#F6F4EE]">Create</Link>
             <Link href="/compare" className="hover:text-[#F6F4EE]">Compare</Link>

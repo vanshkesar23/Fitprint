@@ -118,7 +118,7 @@ function MeasureTip({ field }: { field: string }) {
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onClick={() => setOpen(v => !v)}
-        className="w-4 h-4 rounded-full border border-[#C6F432]/40 bg-[#191C27] flex items-center justify-center text-[#C6F432] hover:border-[#C6F432] hover:bg-[#C6F432]/10 transition-all cursor-pointer shadow-sm"
+        className="w-4 h-4 rounded-full border border-[#FF6B35]/40 bg-[#191C27] flex items-center justify-center text-[#FF6B35] hover:border-[#FF6B35] hover:bg-[#FF6B35]/10 transition-all cursor-pointer shadow-sm"
         aria-label={`Measurement guide for ${guide.title}`}
       >
         <span className="text-[9px] font-mono font-bold leading-none">?</span>
@@ -131,21 +131,21 @@ function MeasureTip({ field }: { field: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-64 z-50 p-4 rounded-2xl bg-[#191C27] border border-[#C6F432]/40 shadow-[0_12px_36px_rgba(0,0,0,0.8)] pointer-events-none"
+            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-64 z-50 p-4 rounded-2xl bg-[#191C27] border border-[#FF6B35]/40 shadow-[0_12px_36px_rgba(0,0,0,0.8)] pointer-events-none"
           >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#1D202C] border border-[#C6F432]/30 flex items-center justify-center flex-shrink-0">
-                <svg viewBox="0 0 40 60" className="w-6 h-9" fill="none" stroke="#C6F432" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-10 h-10 rounded-xl bg-[#1D202C] border border-[#FF6B35]/30 flex items-center justify-center flex-shrink-0">
+                <svg viewBox="0 0 40 60" className="w-6 h-9" fill="none" stroke="#FF6B35" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d={guide.svgPath} />
                 </svg>
               </div>
               <div className="space-y-1">
-                <div className="text-xs font-mono font-bold text-[#C6F432] uppercase tracking-wider">{guide.title}</div>
+                <div className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">{guide.title}</div>
                 <p className="text-[11px] text-[#F6F4EE] leading-snug">{guide.instruction}</p>
-                <p className="text-[10px] text-[#A8ABB5] leading-tight pt-1 border-t border-[rgba(198,244,50,0.15)] font-mono">{guide.tip}</p>
+                <p className="text-[10px] text-[#A8ABB5] leading-tight pt-1 border-t border-[rgba(255,107,53,0.15)] font-mono">{guide.tip}</p>
               </div>
             </div>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px w-2.5 h-2.5 rotate-45 bg-[#191C27] border-r border-b border-[#C6F432]/40" />
+            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px w-2.5 h-2.5 rotate-45 bg-[#191C27] border-r border-b border-[#FF6B35]/40" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -167,11 +167,11 @@ function MeasureInput({
       <div className="flex items-center justify-between mb-2">
         <label className="flex items-center text-xs font-mono font-bold uppercase tracking-wider">
           <span className={required ? 'text-[#F6F4EE]' : 'text-[#A8ABB5]'}>{label}</span>
-          {required && <span className="text-[#C6F432] ml-1">*</span>}
+          {required && <span className="text-[#FF6B35] ml-1">*</span>}
           <MeasureTip field={tooltipKey} />
         </label>
         {!required && (
-          <span className="text-[10px] font-mono text-[#C6F432]/70 uppercase">Optional</span>
+          <span className="text-[10px] font-mono text-[#FF6B35]/70 uppercase">Optional</span>
         )}
       </div>
 
@@ -184,18 +184,18 @@ function MeasureInput({
           placeholder={placeholder}
           className={`input-glass w-full px-4 py-3 rounded-xl text-sm pr-16 transition-all duration-200 ${
             isValid
-              ? 'border-[#C6F432]/60 bg-[#191C27]/90 text-[#F6F4EE] focus:border-[#C6F432]'
-              : 'border-[rgba(198,244,50,0.2)] bg-[#161923]'
+              ? 'border-[#FF6B35]/60 bg-[#191C27]/90 text-[#F6F4EE] focus:border-[#FF6B35]'
+              : 'border-[rgba(255,107,53,0.2)] bg-[#161923]'
           }`}
         />
         <div className="absolute right-3.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5 pointer-events-none">
           {isValid && (
-            <div className="w-4 h-4 rounded-full bg-[#C6F432]/20 flex items-center justify-center">
-              <Check className="w-2.5 h-2.5 text-[#C6F432]" />
+            <div className="w-4 h-4 rounded-full bg-[#FF6B35]/20 flex items-center justify-center">
+              <Check className="w-2.5 h-2.5 text-[#FF6B35]" />
             </div>
           )}
           {unit && (
-            <span className="text-[11px] font-mono text-[#C6F432]/70 uppercase font-bold">{unit}</span>
+            <span className="text-[11px] font-mono text-[#FF6B35]/70 uppercase font-bold">{unit}</span>
           )}
         </div>
       </div>
@@ -232,8 +232,8 @@ function AIScanVisual() {
           <circle cx="40" cy="90" r="2" fill="#7C9BFF" />
           <circle cx="18" cy="42" r="2" fill="#7C9BFF" />
           <circle cx="62" cy="42" r="2" fill="#7C9BFF" />
-          <circle cx="24" cy="80" r="1.5" fill="#C6F432" />
-          <circle cx="56" cy="80" r="1.5" fill="#C6F432" />
+          <circle cx="24" cy="80" r="1.5" fill="#FF6B35" />
+          <circle cx="56" cy="80" r="1.5" fill="#FF6B35" />
         </svg>
       </div>
 
@@ -253,7 +253,7 @@ function AIScanVisual() {
       <motion.div
         animate={{ opacity: [0.3, 0.8, 0.3] }}
         transition={{ duration: 2.7, repeat: Infinity, delay: 0.5 }}
-        className="absolute left-5 bottom-8 text-[9px] font-mono text-[#C6F432] bg-[#C6F432]/10 border border-[#C6F432]/30 rounded px-2 py-0.5"
+        className="absolute left-5 bottom-8 text-[9px] font-mono text-[#FF6B35] bg-[#FF6B35]/10 border border-[#FF6B35]/30 rounded px-2 py-0.5"
       >
         98.4% CONFIDENCE
       </motion.div>
@@ -438,7 +438,7 @@ export default function CreateFitPrintPage() {
   return (
     <div className="min-h-screen pt-28 pb-24 px-6 relative overflow-hidden bg-[#12141C] text-[#F6F4EE]">
       {/* Ambient soft glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-[#C6F432]/5 blur-[220px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[700px] rounded-full bg-[#FF6B35]/5 blur-[220px] pointer-events-none" />
 
       {/* ── AI ANALYSIS CINEMATIC OVERLAY ─────────────────────────────────── */}
       <AnimatePresence>
@@ -486,7 +486,7 @@ export default function CreateFitPrintPage() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#C6F432]/30 bg-[#191C27] text-[#C6F432] text-[10px] font-mono font-bold tracking-widest uppercase mb-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FF6B35]/30 bg-[#191C27] text-[#FF6B35] text-[10px] font-mono font-bold tracking-widest uppercase mb-5">
             <Zap className="w-3.5 h-3.5" /> Universal Fit Intelligence
           </div>
           <h1 className="font-display font-black text-5xl sm:text-6xl text-[#F6F4EE] mb-3 tracking-tight uppercase">
@@ -552,18 +552,18 @@ export default function CreateFitPrintPage() {
             onClick={() => setActiveMethod('manual')}
             className={`relative p-7 sm:p-9 rounded-3xl border text-left transition-all duration-500 cursor-pointer flex flex-col justify-between min-h-[320px] ${
               activeMethod === 'manual'
-                ? 'bg-[#161923] border-[#C6F432] shadow-[0_0_50px_rgba(198,244,50,0.18)] scale-[1.01]'
-                : 'bg-[#161210] border-[rgba(198,244,50,0.2)] hover:border-[#C6F432]/50 hover:scale-[1.005]'
+                ? 'bg-[#161923] border-[#FF6B35] shadow-[0_0_50px_rgba(255,107,53,0.18)] scale-[1.01]'
+                : 'bg-[#161210] border-[rgba(255,107,53,0.2)] hover:border-[#FF6B35]/50 hover:scale-[1.005]'
             }`}
           >
             <div>
               <div className="flex items-center justify-between mb-5">
-                <span className="text-[10px] font-mono text-[#C6F432]/70 font-bold uppercase tracking-widest">Manual Input</span>
-                <Ruler className="w-5 h-5 text-[#C6F432]/50" />
+                <span className="text-[10px] font-mono text-[#FF6B35]/70 font-bold uppercase tracking-widest">Manual Input</span>
+                <Ruler className="w-5 h-5 text-[#FF6B35]/50" />
               </div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#C6F432]/15 border border-[#C6F432]/30 flex items-center justify-center flex-shrink-0">
-                  <Ruler className="w-5 h-5 text-[#C6F432]" />
+                <div className="w-10 h-10 rounded-2xl bg-[#FF6B35]/15 border border-[#FF6B35]/30 flex items-center justify-center flex-shrink-0">
+                  <Ruler className="w-5 h-5 text-[#FF6B35]" />
                 </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl text-[#F6F4EE] uppercase tracking-tight">
                   CREATE MANUALLY
@@ -575,8 +575,8 @@ export default function CreateFitPrintPage() {
               <div className="space-y-2.5">
                 {['Accurate Fit Analysis', 'AI Body Type Detection', 'Brand Size Matching'].map(item => (
                   <div key={item} className="flex items-center gap-2.5 text-[12px] text-[#A8ABB5]">
-                    <div className="w-4 h-4 rounded-full bg-[#C6F432]/20 border border-[#C6F432]/40 flex items-center justify-center flex-shrink-0">
-                      <Check className="w-2.5 h-2.5 text-[#C6F432]" />
+                    <div className="w-4 h-4 rounded-full bg-[#FF6B35]/20 border border-[#FF6B35]/40 flex items-center justify-center flex-shrink-0">
+                      <Check className="w-2.5 h-2.5 text-[#FF6B35]" />
                     </div>
                     {item}
                   </div>
@@ -586,8 +586,8 @@ export default function CreateFitPrintPage() {
             <div className="mt-6">
               <div className={`w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all duration-300 ${
                 activeMethod === 'manual'
-                  ? 'bg-gradient-to-r from-[#C6F432] to-[#C6F432] text-[#12141C] shadow-[0_0_20px_rgba(198,244,50,0.3)]'
-                  : 'bg-[#C6F432]/10 text-[#C6F432] border border-[#C6F432]/30 hover:bg-[#C6F432]/20'
+                  ? 'bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] text-[#12141C] shadow-[0_0_20px_rgba(255,107,53,0.3)]'
+                  : 'bg-[#FF6B35]/10 text-[#FF6B35] border border-[#FF6B35]/30 hover:bg-[#FF6B35]/20'
               }`}>
                 ENTER MEASUREMENTS <ArrowRight className="w-3.5 h-3.5" />
               </div>
@@ -657,16 +657,16 @@ export default function CreateFitPrintPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="rounded-3xl bg-[#161923] border border-[#C6F432]/30 shadow-2xl mb-12 overflow-hidden"
+              className="rounded-3xl bg-[#161923] border border-[#FF6B35]/30 shadow-2xl mb-12 overflow-hidden"
             >
               {detectedProfile ? (
                 /* ── DETECTION RESULT CARD ────────────────────────────────── */
                 <div className="p-8 md:p-12 space-y-8 text-center">
-                  <div className="w-20 h-20 rounded-3xl bg-[#C6F432]/20 border border-[#C6F432] flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(198,244,50,0.3)]">
-                    <Award className="w-10 h-10 text-[#C6F432]" />
+                  <div className="w-20 h-20 rounded-3xl bg-[#FF6B35]/20 border border-[#FF6B35] flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(255,107,53,0.3)]">
+                    <Award className="w-10 h-10 text-[#FF6B35]" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono text-[#C6F432] font-bold uppercase tracking-widest">
+                    <span className="text-[10px] font-mono text-[#FF6B35] font-bold uppercase tracking-widest">
                       🤖 AI Ratio Analysis Complete · {gender.toUpperCase()} Sizing System
                     </span>
                     <h2 className="font-display font-black text-3xl sm:text-4xl text-[#F6F4EE] uppercase mt-2">
@@ -678,11 +678,11 @@ export default function CreateFitPrintPage() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto text-left">
                     {[
-                      { label: 'Primary Ratio', val: detectedProfile.primaryRatio, sub: 'Torso Proportions', color: '#C6F432' },
-                      { label: 'Secondary Ratio', val: detectedProfile.secondaryRatio, sub: 'Frame Balance', color: '#C6F432' },
+                      { label: 'Primary Ratio', val: detectedProfile.primaryRatio, sub: 'Torso Proportions', color: '#FF6B35' },
+                      { label: 'Secondary Ratio', val: detectedProfile.secondaryRatio, sub: 'Frame Balance', color: '#FF6B35' },
                       { label: 'Fit Recommendation', val: detectedProfile.fitRecommendation, sub: 'Optimal Cut', color: '#7C9BFF' },
                     ].map(item => (
-                      <div key={item.label} className="p-4 rounded-xl bg-[#12141C] border border-[rgba(198,244,50,0.2)]">
+                      <div key={item.label} className="p-4 rounded-xl bg-[#12141C] border border-[rgba(255,107,53,0.2)]">
                         <div className="text-[10px] font-mono text-[#A8ABB5] uppercase mb-1">{item.label}</div>
                         <div className="text-base font-mono font-bold" style={{ color: item.color }}>{item.val}</div>
                         <div className="text-[10px] text-[#A8ABB5] mt-0.5">{item.sub}</div>
@@ -693,7 +693,7 @@ export default function CreateFitPrintPage() {
                     <button
                       type="button"
                       onClick={() => setDetectedProfile(null)}
-                      className="px-6 py-3.5 rounded-xl border border-[rgba(198,244,50,0.3)] text-xs font-bold uppercase tracking-wider text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer transition-colors"
+                      className="px-6 py-3.5 rounded-xl border border-[rgba(255,107,53,0.3)] text-xs font-bold uppercase tracking-wider text-[#A8ABB5] hover:text-[#F6F4EE] cursor-pointer transition-colors"
                     >
                       ← Re enter Measurements
                     </button>
@@ -710,19 +710,19 @@ export default function CreateFitPrintPage() {
                 /* ── FORM WORKFLOW ────────────────────────────────────────── */
                 <div>
                   {/* Step Progress Navigation */}
-                  <div className="px-8 md:px-12 pt-8 pb-6 border-b border-[rgba(198,244,50,0.12)] bg-[#12141C]/50">
+                  <div className="px-8 md:px-12 pt-8 pb-6 border-b border-[rgba(255,107,53,0.12)] bg-[#12141C]/50">
                     <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#C6F432]/10 border border-[#C6F432]/30 text-[#C6F432] text-[10px] font-mono font-bold uppercase tracking-widest">
+                      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF6B35]/10 border border-[#FF6B35]/30 text-[#FF6B35] text-[10px] font-mono font-bold uppercase tracking-widest">
                         <Cpu className="w-3 h-3" /> AI Proportion Analysis
                       </div>
-                      <div className="flex rounded-xl overflow-hidden border border-[rgba(198,244,50,0.25)] bg-[#12141C]">
+                      <div className="flex rounded-xl overflow-hidden border border-[rgba(255,107,53,0.25)] bg-[#12141C]">
                         {(['cm', 'inches'] as const).map(mu => (
                           <button
                             key={mu}
                             type="button"
                             onClick={() => setMeasureUnit(mu)}
                             className={`px-4 py-1.5 text-[10px] font-mono font-bold uppercase transition-colors cursor-pointer ${
-                              measureUnit === mu ? 'bg-[#C6F432] text-[#12141C]' : 'text-[#A8ABB5]'
+                              measureUnit === mu ? 'bg-[#FF6B35] text-[#12141C]' : 'text-[#A8ABB5]'
                             }`}
                           >
                             {mu === 'cm' ? 'CM' : 'INCHES'}
@@ -741,15 +741,15 @@ export default function CreateFitPrintPage() {
                       ].map((s, idx) => (
                         <div key={s.step} className="space-y-1.5">
                           <div className="flex items-center justify-between text-[10px] font-mono">
-                            <span className={s.complete ? 'text-[#C6F432] font-bold' : 'text-[#A8ABB5]'}>
+                            <span className={s.complete ? 'text-[#FF6B35] font-bold' : 'text-[#A8ABB5]'}>
                               {s.step}. {s.label}
                             </span>
-                            {s.complete && <Check className="w-3 h-3 text-[#C6F432]" />}
+                            {s.complete && <Check className="w-3 h-3 text-[#FF6B35]" />}
                           </div>
                           <div className="h-1 rounded-full bg-[#1D202C] overflow-hidden">
                             <div
                               className={`h-full transition-all duration-500 ${
-                                s.complete ? 'bg-[#C6F432] w-full' : idx === 0 ? 'bg-[#C6F432]/40 w-full' : 'w-0'
+                                s.complete ? 'bg-[#FF6B35] w-full' : idx === 0 ? 'bg-[#FF6B35]/40 w-full' : 'w-0'
                               }`}
                             />
                           </div>
@@ -763,12 +763,12 @@ export default function CreateFitPrintPage() {
                     {/* ── STEP 1: SELECT SIZING PROFILE (2 CARDS ONLY) ──────── */}
                     <div className="space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-7 h-7 rounded-xl bg-[#C6F432]/20 border border-[#C6F432]/50 flex items-center justify-center text-xs font-mono font-black text-[#C6F432]">
+                        <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
                           1
                         </div>
                         <div>
-                          <h3 className="text-xs font-mono font-bold text-[#C6F432] uppercase tracking-wider">
-                            Select Sizing Profile <span className="text-[#C6F432]">* Required</span>
+                          <h3 className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
+                            Select Sizing Profile <span className="text-[#FF6B35]">* Required</span>
                           </h3>
                         </div>
                       </div>
@@ -782,20 +782,20 @@ export default function CreateFitPrintPage() {
                           onClick={() => setGender('male')}
                           className={`group relative p-7 rounded-2xl border text-center transition-all duration-300 cursor-pointer overflow-hidden ${
                             gender === 'male'
-                              ? 'bg-gradient-to-b from-[#C6F432]/20 to-[#191C27] border-[#C6F432] shadow-[0_0_30px_rgba(198,244,50,0.25)] scale-[1.02]'
-                              : 'bg-[#12141C] border-[rgba(198,244,50,0.18)] hover:border-[#C6F432]/50 hover:bg-[#161923]'
+                              ? 'bg-gradient-to-b from-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
+                              : 'bg-[#12141C] border-[rgba(255,107,53,0.18)] hover:border-[#FF6B35]/50 hover:bg-[#161923]'
                           }`}
                         >
                           {gender === 'male' && (
-                            <div className="absolute top-3.5 right-3.5 w-5 h-5 rounded-full bg-[#C6F432] flex items-center justify-center shadow-md">
+                            <div className="absolute top-3.5 right-3.5 w-5 h-5 rounded-full bg-[#FF6B35] flex items-center justify-center shadow-md">
                               <Check className="w-3 h-3 text-[#12141C] stroke-[3]" />
                             </div>
                           )}
 
                           <div className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center transition-all duration-300 ${
                             gender === 'male'
-                              ? 'bg-[#C6F432] text-[#12141C] shadow-[0_0_20px_rgba(198,244,50,0.4)]'
-                              : 'bg-[#191C27] text-[#A8ABB5] border border-[rgba(198,244,50,0.2)] group-hover:text-[#C6F432]'
+                              ? 'bg-[#FF6B35] text-[#12141C] shadow-[0_0_20px_rgba(255,107,53,0.4)]'
+                              : 'bg-[#191C27] text-[#A8ABB5] border border-[rgba(255,107,53,0.2)] group-hover:text-[#FF6B35]'
                           }`}>
                             <User className="w-7 h-7" />
                           </div>
@@ -805,7 +805,7 @@ export default function CreateFitPrintPage() {
                           }`}>
                             MALE
                           </div>
-                          <div className="text-xs font-mono text-[#C6F432] uppercase tracking-wider font-semibold">
+                          <div className="text-xs font-mono text-[#FF6B35] uppercase tracking-wider font-semibold">
                             Menswear System
                           </div>
                           <p className="text-[11px] text-[#A8ABB5] mt-2 leading-relaxed">
@@ -819,20 +819,20 @@ export default function CreateFitPrintPage() {
                           onClick={() => setGender('female')}
                           className={`group relative p-7 rounded-2xl border text-center transition-all duration-300 cursor-pointer overflow-hidden ${
                             gender === 'female'
-                              ? 'bg-gradient-to-b from-[#C6F432]/20 to-[#191C27] border-[#C6F432] shadow-[0_0_30px_rgba(198,244,50,0.25)] scale-[1.02]'
-                              : 'bg-[#12141C] border-[rgba(198,244,50,0.18)] hover:border-[#C6F432]/50 hover:bg-[#161923]'
+                              ? 'bg-gradient-to-b from-[#FF6B35]/20 to-[#191C27] border-[#FF6B35] shadow-[0_0_30px_rgba(255,107,53,0.25)] scale-[1.02]'
+                              : 'bg-[#12141C] border-[rgba(255,107,53,0.18)] hover:border-[#FF6B35]/50 hover:bg-[#161923]'
                           }`}
                         >
                           {gender === 'female' && (
-                            <div className="absolute top-3.5 right-3.5 w-5 h-5 rounded-full bg-[#C6F432] flex items-center justify-center shadow-md">
+                            <div className="absolute top-3.5 right-3.5 w-5 h-5 rounded-full bg-[#FF6B35] flex items-center justify-center shadow-md">
                               <Check className="w-3 h-3 text-[#12141C] stroke-[3]" />
                             </div>
                           )}
 
                           <div className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center transition-all duration-300 ${
                             gender === 'female'
-                              ? 'bg-[#C6F432] text-[#12141C] shadow-[0_0_20px_rgba(198,244,50,0.4)]'
-                              : 'bg-[#191C27] text-[#A8ABB5] border border-[rgba(198,244,50,0.2)] group-hover:text-[#C6F432]'
+                              ? 'bg-[#FF6B35] text-[#12141C] shadow-[0_0_20px_rgba(255,107,53,0.4)]'
+                              : 'bg-[#191C27] text-[#A8ABB5] border border-[rgba(255,107,53,0.2)] group-hover:text-[#FF6B35]'
                           }`}>
                             <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                               <circle cx="12" cy="8" r="5" />
@@ -845,7 +845,7 @@ export default function CreateFitPrintPage() {
                           }`}>
                             FEMALE
                           </div>
-                          <div className="text-xs font-mono text-[#C6F432] uppercase tracking-wider font-semibold">
+                          <div className="text-xs font-mono text-[#FF6B35] uppercase tracking-wider font-semibold">
                             Womenswear System
                           </div>
                           <p className="text-[11px] text-[#A8ABB5] mt-2 leading-relaxed">
@@ -862,10 +862,10 @@ export default function CreateFitPrintPage() {
                       {/* ── STEP 2: FRAME & WEIGHT ──────────────────────────── */}
                       <div className="space-y-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-7 h-7 rounded-xl bg-[#C6F432]/20 border border-[#C6F432]/50 flex items-center justify-center text-xs font-mono font-black text-[#C6F432]">
+                          <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
                             2
                           </div>
-                          <h3 className="text-xs font-mono font-bold text-[#C6F432] uppercase tracking-wider">
+                          <h3 className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
                             Frame & Weight Measurements
                           </h3>
                         </div>
@@ -875,17 +875,17 @@ export default function CreateFitPrintPage() {
                           <div>
                             <div className="flex items-center justify-between mb-2">
                               <label className="text-xs font-mono font-bold text-[#F6F4EE] uppercase flex items-center">
-                                Height <span className="text-[#C6F432] ml-1">*</span>
+                                Height <span className="text-[#FF6B35] ml-1">*</span>
                                 <MeasureTip field="height" />
                               </label>
-                              <div className="flex rounded-lg overflow-hidden border border-[rgba(198,244,50,0.25)] bg-[#12141C]">
+                              <div className="flex rounded-lg overflow-hidden border border-[rgba(255,107,53,0.25)] bg-[#12141C]">
                                 {(['cm', 'ft'] as const).map(hu => (
                                   <button
                                     key={hu}
                                     type="button"
                                     onClick={() => setHeightUnit(hu)}
                                     className={`px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase transition-colors cursor-pointer ${
-                                      heightUnit === hu ? 'bg-[#C6F432] text-[#12141C]' : 'text-[#A8ABB5]'
+                                      heightUnit === hu ? 'bg-[#FF6B35] text-[#12141C]' : 'text-[#A8ABB5]'
                                     }`}
                                   >
                                     {hu === 'ft' ? 'FT / IN' : 'CM'}
@@ -903,7 +903,7 @@ export default function CreateFitPrintPage() {
                                   onChange={e => f('heightCm')(Number(e.target.value))}
                                   className="input-glass w-full px-4 py-3 rounded-xl text-sm pr-14"
                                 />
-                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#C6F432]/70 uppercase font-bold">cm</span>
+                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#FF6B35]/70 uppercase font-bold">cm</span>
                               </div>
                             ) : (
                               <div className="grid grid-cols-2 gap-3">
@@ -916,7 +916,7 @@ export default function CreateFitPrintPage() {
                                     placeholder="5"
                                     className="input-glass w-full px-4 py-3 rounded-xl text-sm pr-10"
                                   />
-                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#C6F432]/70 uppercase font-bold">ft</span>
+                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#FF6B35]/70 uppercase font-bold">ft</span>
                                 </div>
                                 <div className="relative">
                                   <input
@@ -927,7 +927,7 @@ export default function CreateFitPrintPage() {
                                     placeholder="9"
                                     className="input-glass w-full px-4 py-3 rounded-xl text-sm pr-10"
                                   />
-                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#C6F432]/70 uppercase font-bold">in</span>
+                                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#FF6B35]/70 uppercase font-bold">in</span>
                                 </div>
                               </div>
                             )}
@@ -937,17 +937,17 @@ export default function CreateFitPrintPage() {
                           <div>
                             <div className="flex items-center justify-between mb-2">
                               <label className="text-xs font-mono font-bold text-[#F6F4EE] uppercase flex items-center">
-                                Weight <span className="text-[#C6F432] ml-1">*</span>
+                                Weight <span className="text-[#FF6B35] ml-1">*</span>
                                 <MeasureTip field="weight" />
                               </label>
-                              <div className="flex rounded-lg overflow-hidden border border-[rgba(198,244,50,0.25)] bg-[#12141C]">
+                              <div className="flex rounded-lg overflow-hidden border border-[rgba(255,107,53,0.25)] bg-[#12141C]">
                                 {(['kg', 'lbs'] as const).map(wu => (
                                   <button
                                     key={wu}
                                     type="button"
                                     onClick={() => setWeightUnit(wu)}
                                     className={`px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase transition-colors cursor-pointer ${
-                                      weightUnit === wu ? 'bg-[#C6F432] text-[#12141C]' : 'text-[#A8ABB5]'
+                                      weightUnit === wu ? 'bg-[#FF6B35] text-[#12141C]' : 'text-[#A8ABB5]'
                                     }`}
                                   >
                                     {wu.toUpperCase()}
@@ -963,7 +963,7 @@ export default function CreateFitPrintPage() {
                                 onChange={e => weightUnit === 'kg' ? f('weightKg')(Number(e.target.value)) : f('weightLbs')(Number(e.target.value))}
                                 className="input-glass w-full px-4 py-3 rounded-xl text-sm pr-14"
                               />
-                              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#C6F432]/70 uppercase font-bold">{weightUnit}</span>
+                              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#FF6B35]/70 uppercase font-bold">{weightUnit}</span>
                             </div>
                           </div>
                         </div>
@@ -973,14 +973,14 @@ export default function CreateFitPrintPage() {
                       <div className="space-y-5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-xl bg-[#C6F432]/20 border border-[#C6F432]/50 flex items-center justify-center text-xs font-mono font-black text-[#C6F432]">
+                            <div className="w-7 h-7 rounded-xl bg-[#FF6B35]/20 border border-[#FF6B35]/50 flex items-center justify-center text-xs font-mono font-black text-[#FF6B35]">
                               3
                             </div>
-                            <h3 className="text-xs font-mono font-bold text-[#C6F432] uppercase tracking-wider">
+                            <h3 className="text-xs font-mono font-bold text-[#FF6B35] uppercase tracking-wider">
                               {gender === 'female' ? 'Womenswear' : 'Menswear'} Measurements ({measureUnit.toUpperCase()})
                             </h3>
                           </div>
-                          <span className="text-[10px] font-mono text-[#C6F432] uppercase font-bold">* Mandatory Fields</span>
+                          <span className="text-[10px] font-mono text-[#FF6B35] uppercase font-bold">* Mandatory Fields</span>
                         </div>
 
                         {/* GENDER DYNAMIC FIELDS */}
@@ -998,9 +998,9 @@ export default function CreateFitPrintPage() {
                             </div>
 
                             {/* Female Optional Fields */}
-                            <div className="pt-4 border-t border-[rgba(198,244,50,0.12)]">
+                            <div className="pt-4 border-t border-[rgba(255,107,53,0.12)]">
                               <div className="flex items-center justify-between mb-4">
-                                <span className="text-[10px] font-mono text-[#C6F432] uppercase tracking-widest font-semibold">
+                                <span className="text-[10px] font-mono text-[#FF6B35] uppercase tracking-widest font-semibold">
                                   Optional Advanced Measurements · Improves Fit Accuracy
                                 </span>
                               </div>
@@ -1023,9 +1023,9 @@ export default function CreateFitPrintPage() {
                             </div>
 
                             {/* Male Optional Fields */}
-                            <div className="pt-4 border-t border-[rgba(198,244,50,0.12)]">
+                            <div className="pt-4 border-t border-[rgba(255,107,53,0.12)]">
                               <div className="flex items-center justify-between mb-4">
-                                <span className="text-[10px] font-mono text-[#C6F432] uppercase tracking-widest font-semibold">
+                                <span className="text-[10px] font-mono text-[#FF6B35] uppercase tracking-widest font-semibold">
                                   Optional Advanced Measurements · Improves Fit Accuracy
                                 </span>
                               </div>
@@ -1044,11 +1044,11 @@ export default function CreateFitPrintPage() {
                         <button
                           type="button"
                           onClick={() => setShowMeasureGuide(v => !v)}
-                          className="w-full p-4 rounded-2xl bg-[#12141C] border border-[#C6F432]/25 flex items-center justify-between text-left cursor-pointer hover:border-[#C6F432]/50 transition-all shadow-sm"
+                          className="w-full p-4 rounded-2xl bg-[#12141C] border border-[#FF6B35]/25 flex items-center justify-between text-left cursor-pointer hover:border-[#FF6B35]/50 transition-all shadow-sm"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-xl bg-[#C6F432]/15 border border-[#C6F432]/30 flex items-center justify-center">
-                              <Ruler className="w-4 h-4 text-[#C6F432]" />
+                            <div className="w-8 h-8 rounded-xl bg-[#FF6B35]/15 border border-[#FF6B35]/30 flex items-center justify-center">
+                              <Ruler className="w-4 h-4 text-[#FF6B35]" />
                             </div>
                             <div>
                               <span className="font-display font-bold text-sm text-[#F6F4EE] uppercase">
@@ -1059,7 +1059,7 @@ export default function CreateFitPrintPage() {
                               </p>
                             </div>
                           </div>
-                          <ChevronDown className={`w-5 h-5 text-[#C6F432] transition-transform duration-200 ${showMeasureGuide ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-5 h-5 text-[#FF6B35] transition-transform duration-200 ${showMeasureGuide ? 'rotate-180' : ''}`} />
                         </button>
 
                         <AnimatePresence>
@@ -1070,9 +1070,9 @@ export default function CreateFitPrintPage() {
                               exit={{ opacity: 0, height: 0 }}
                               className="overflow-hidden"
                             >
-                              <div className="p-5 rounded-2xl bg-[#12141C] border border-[rgba(198,244,50,0.18)] space-y-4">
+                              <div className="p-5 rounded-2xl bg-[#12141C] border border-[rgba(255,107,53,0.18)] space-y-4">
                                 <div className="flex items-center justify-between">
-                                  <p className="text-[10px] font-mono text-[#C6F432] uppercase tracking-widest font-semibold">
+                                  <p className="text-[10px] font-mono text-[#FF6B35] uppercase tracking-widest font-semibold">
                                     Use a flexible measuring tape. Keep tape level and snug without pulling tight.
                                   </p>
                                 </div>
@@ -1097,18 +1097,18 @@ export default function CreateFitPrintPage() {
                                   ]).map(item => {
                                     const guide = MEASURE_GUIDES[item.key];
                                     return (
-                                      <div key={item.title} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#191C27] border border-[rgba(198,244,50,0.15)]">
-                                        <div className="w-9 h-9 rounded-lg bg-[#1D202C] border border-[#C6F432]/30 flex items-center justify-center flex-shrink-0">
+                                      <div key={item.title} className="flex items-start gap-3 p-3.5 rounded-xl bg-[#191C27] border border-[rgba(255,107,53,0.15)]">
+                                        <div className="w-9 h-9 rounded-lg bg-[#1D202C] border border-[#FF6B35]/30 flex items-center justify-center flex-shrink-0">
                                           {guide ? (
-                                            <svg viewBox="0 0 40 60" className="w-5 h-7" fill="none" stroke="#C6F432" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <svg viewBox="0 0 40 60" className="w-5 h-7" fill="none" stroke="#FF6B35" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                               <path d={guide.svgPath} />
                                             </svg>
                                           ) : (
-                                            <Ruler className="w-4 h-4 text-[#C6F432]" />
+                                            <Ruler className="w-4 h-4 text-[#FF6B35]" />
                                           )}
                                         </div>
                                         <div>
-                                          <div className="font-mono text-[10px] font-bold text-[#C6F432] uppercase mb-0.5">{item.title}</div>
+                                          <div className="font-mono text-[10px] font-bold text-[#FF6B35] uppercase mb-0.5">{item.title}</div>
                                           <p className="text-[11px] text-[#A8ABB5] leading-relaxed">{item.desc}</p>
                                         </div>
                                       </div>
@@ -1122,10 +1122,10 @@ export default function CreateFitPrintPage() {
                       </div>
 
                       {/* ── LIVE AI FEEDBACK TICKER ───────────────────────── */}
-                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#12141C] border border-[#C6F432]/20 shadow-inner">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#C6F432] flex-shrink-0 animate-pulse" />
+                      <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#12141C] border border-[#FF6B35]/20 shadow-inner">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#FF6B35] flex-shrink-0 animate-pulse" />
                         <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-mono text-[#C6F432] font-bold uppercase tracking-wider mb-0.5">
+                          <p className="text-[10px] font-mono text-[#FF6B35] font-bold uppercase tracking-wider mb-0.5">
                             AI Proportion Engine Active
                           </p>
                           <AnimatePresence mode="wait">
@@ -1145,7 +1145,7 @@ export default function CreateFitPrintPage() {
                       {/* ── SUBMIT CTA BUTTON ─────────────────────────────── */}
                       <button
                         type="submit"
-                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-gradient-to-r from-[#C6F432] to-[#C6F432] text-[#12141C] shadow-[0_0_30px_rgba(198,244,50,0.25)] hover:shadow-[0_0_50px_rgba(198,244,50,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
+                        className="w-full py-5 rounded-2xl text-sm font-bold uppercase tracking-widest bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] text-[#12141C] shadow-[0_0_30px_rgba(255,107,53,0.25)] hover:shadow-[0_0_50px_rgba(255,107,53,0.4)] hover:scale-[1.01] transition-all cursor-pointer flex items-center justify-center gap-3"
                       >
                         <Cpu className="w-4 h-4" />
                         ANALYZE MEASUREMENTS & DETECT BODY PROFILE
@@ -1162,7 +1162,7 @@ export default function CreateFitPrintPage() {
         </AnimatePresence>
 
         {/* ── UPSELL BANNER: AI LIVE SCAN ALTERNATIVE ──────────────────────── */}
-        <div className="rounded-3xl p-7 md:p-9 bg-[#161923] border border-[rgba(198,244,50,0.18)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
+        <div className="rounded-3xl p-7 md:p-9 bg-[#161923] border border-[rgba(255,107,53,0.18)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-10">
           <div className="space-y-1.5 max-w-lg">
             <div className="text-[10px] font-mono font-bold text-[#7C9BFF] uppercase tracking-wider">
               Do Not Know Your Exact Measurements?
@@ -1183,8 +1183,8 @@ export default function CreateFitPrintPage() {
         </div>
 
         {/* ── FITPRINT SUMMARY PREVIEW ────────────────────────────────────── */}
-        <div className="rounded-3xl p-8 bg-[#161923] border border-[rgba(198,244,50,0.18)] text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141C] border border-[#C6F432]/25 text-[#C6F432] text-[10px] font-mono font-bold uppercase">
+        <div className="rounded-3xl p-8 bg-[#161923] border border-[rgba(255,107,53,0.18)] text-center space-y-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141C] border border-[#FF6B35]/25 text-[#FF6B35] text-[10px] font-mono font-bold uppercase">
             Summary Preview
           </div>
           <h3 className="font-display font-black text-2xl text-[#F6F4EE] uppercase">
@@ -1199,7 +1199,7 @@ export default function CreateFitPrintPage() {
               '✓ Brand Size Comparison',
               '✓ Fit Preferences',
             ].map(chk => (
-              <div key={chk} className="p-3 rounded-xl bg-[#12141C] border border-[rgba(198,244,50,0.15)] text-xs font-semibold text-[#F6F4EE]/85">
+              <div key={chk} className="p-3 rounded-xl bg-[#12141C] border border-[rgba(255,107,53,0.15)] text-xs font-semibold text-[#F6F4EE]/85">
                 {chk}
               </div>
             ))}

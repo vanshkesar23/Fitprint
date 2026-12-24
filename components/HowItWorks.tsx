@@ -20,8 +20,8 @@ const steps = [
     title: 'FitPrint AI Analyzes',
     description: 'Our intelligence engine cross-references your body profile against brand-specific garment size data — not generic charts.',
     details: ['Brand Size Mapping', 'Garment Analysis', 'Fit Pattern Scoring', 'Profile Generation'],
-    color: '#C6F432',
-    glow: 'rgba(198,244,50,0.3)',
+    color: '#FF6B35',
+    glow: 'rgba(255,107,53,0.3)',
   },
   {
     number: '03',

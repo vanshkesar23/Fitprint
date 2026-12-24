@@ -6,9 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, ArrowRight, RefreshCw } from 'lucide-react';
 
 const feedbackOptions = [
-  { id: 'perfect', label: 'Perfect Fit', emoji: '😊', color: '#C6F432', desc: 'Fits exactly as expected' },
-  { id: 'slightly-tight', label: 'Slightly Tight', emoji: '😐', color: '#C6F432', desc: 'A bit snug in some areas' },
-  { id: 'slightly-loose', label: 'Slightly Loose', emoji: '😐', color: '#C6F432', desc: 'A bit roomy in some areas' },
+  { id: 'perfect', label: 'Perfect Fit', emoji: '😊', color: '#FF6B35', desc: 'Fits exactly as expected' },
+  { id: 'slightly-tight', label: 'Slightly Tight', emoji: '😐', color: '#FF6B35', desc: 'A bit snug in some areas' },
+  { id: 'slightly-loose', label: 'Slightly Loose', emoji: '😐', color: '#FF6B35', desc: 'A bit roomy in some areas' },
   { id: 'too-small', label: 'Too Small', emoji: '❌', color: '#FF2D78', desc: 'Noticeably small overall' },
   { id: 'too-large', label: 'Too Large', emoji: '❌', color: '#FF2D78', desc: 'Noticeably large overall' },
 ];
@@ -56,7 +56,7 @@ export default function FeedbackPage() {
           {/* Success visual */}
           <motion.div
             className="w-28 h-28 rounded-full mx-auto mb-8 flex items-center justify-center relative"
-            style={{ background: 'linear-gradient(135deg,rgba(47,91,255,0.2),rgba(198,244,50,0.1))', border: '2px solid rgba(47,91,255,0.4)' }}
+            style={{ background: 'linear-gradient(135deg,rgba(47,91,255,0.2),rgba(255,107,53,0.1))', border: '2px solid rgba(47,91,255,0.4)' }}
             animate={{ boxShadow: ['0 0 20px rgba(47,91,255,0.3)', '0 0 50px rgba(47,91,255,0.6)', '0 0 20px rgba(47,91,255,0.3)'] }}
             transition={{ duration: 2, repeat: Infinity }}
           >
@@ -72,7 +72,7 @@ export default function FeedbackPage() {
           </p>
 
           {/* Accuracy card */}
-          <div className="glass-card rounded-2xl p-6 mb-8" style={{ border: '1px solid rgba(198,244,50,0.2)' }}>
+          <div className="glass-card rounded-2xl p-6 mb-8" style={{ border: '1px solid rgba(255,107,53,0.2)' }}>
             <div className="grid grid-cols-2 gap-4 text-center">
               <div>
                 <div className="text-white/40 text-xs mb-1">Previous Accuracy</div>
@@ -86,7 +86,7 @@ export default function FeedbackPage() {
             <div className="mt-4 h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
               <motion.div
                 className="h-full rounded-full"
-                style={{ background: 'linear-gradient(90deg,#2F5BFF,#C6F432)' }}
+                style={{ background: 'linear-gradient(90deg,#2F5BFF,#FF6B35)' }}
                 initial={{ width: '92%' }}
                 animate={{ width: '94%' }}
                 transition={{ duration: 1, delay: 0.3 }}
@@ -128,7 +128,7 @@ export default function FeedbackPage() {
                 animate={{ scale: [1, 1.15, 1] }}
                 transition={{ duration: 1.2, repeat: Infinity }}
                 className="w-16 h-16 rounded-full flex items-center justify-center"
-                style={{ background: 'linear-gradient(135deg,rgba(47,91,255,0.3),rgba(198,244,50,0.2))', border: '1px solid rgba(47,91,255,0.5)' }}
+                style={{ background: 'linear-gradient(135deg,rgba(47,91,255,0.3),rgba(255,107,53,0.2))', border: '1px solid rgba(47,91,255,0.5)' }}
               >
                 <RefreshCw className="w-7 h-7 text-primary-300" />
               </motion.div>
@@ -139,7 +139,7 @@ export default function FeedbackPage() {
                 key={i}
                 className="absolute w-2 h-2 rounded-full"
                 style={{
-                  background: i % 2 === 0 ? '#2F5BFF' : '#C6F432',
+                  background: i % 2 === 0 ? '#2F5BFF' : '#FF6B35',
                   top: '50%', left: '50%',
                   transform: `rotate(${angle}deg) translateX(60px) translateY(-50%)`,
                   transformOrigin: '0 0',

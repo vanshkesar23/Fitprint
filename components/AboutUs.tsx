@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function AboutUs() {
   return (
-    <section id="about" className="py-28 relative bg-[#12141C] text-[#F6F4EE] border-t border-[rgba(198,244,50,0.15)]">
+    <section id="about" className="py-28 relative bg-[#12141C] text-[#F6F4EE] border-t border-[rgba(255,107,53,0.15)]">
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -13,7 +13,7 @@ export default function AboutUs() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="text-xs font-mono font-bold tracking-widest text-[#C6F432] uppercase mb-4 block">
+          <span className="text-xs font-mono font-bold tracking-widest text-[#FF6B35] uppercase mb-4 block">
             THE PEOPLE BEHIND FITPRINT
           </span>
           <h2 className="font-display font-black text-5xl sm:text-6xl text-[#F6F4EE] mb-5 tracking-tight">
@@ -29,11 +29,11 @@ export default function AboutUs() {
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="p-8 rounded-2xl bg-[#1D202C] border border-[rgba(198,244,50,0.28)] shadow-2xl"
+            className="p-8 rounded-2xl bg-[#1D202C] border border-[rgba(255,107,53,0.28)] shadow-2xl"
           >
-            <div className="font-mono text-2xl font-black text-[#C6F432] mb-5">VK</div>
+            <div className="font-mono text-2xl font-black text-[#FF6B35] mb-5">VK</div>
             <h3 className="font-display font-black text-3xl text-[#F6F4EE]">Vansh Kesar</h3>
-            <div className="text-xs font-mono font-semibold text-[#C6F432] uppercase mt-2 mb-4">Product & Development</div>
+            <div className="text-xs font-mono font-semibold text-[#FF6B35] uppercase mt-2 mb-4">Product & Development</div>
             <p className="text-[#A8ABB5] text-sm leading-relaxed">
               Building the product, shaping the experience, and driving the FitPrint vision.
             </p>
@@ -42,11 +42,11 @@ export default function AboutUs() {
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }} transition={{ delay: 0.1 }}
-            className="p-8 rounded-2xl bg-[#1D202C] border border-[rgba(198,244,50,0.28)] shadow-2xl"
+            className="p-8 rounded-2xl bg-[#1D202C] border border-[rgba(255,107,53,0.28)] shadow-2xl"
           >
-            <div className="font-mono text-2xl font-black text-[#C6F432] mb-5">AM</div>
+            <div className="font-mono text-2xl font-black text-[#FF6B35] mb-5">AM</div>
             <h3 className="font-display font-black text-3xl text-[#F6F4EE]">Achyut Magotra</h3>
-            <div className="text-xs font-mono font-semibold text-[#C6F432] uppercase mt-2 mb-4">Presentation & Visual Storytelling</div>
+            <div className="text-xs font-mono font-semibold text-[#FF6B35] uppercase mt-2 mb-4">Presentation & Visual Storytelling</div>
             <p className="text-[#A8ABB5] text-sm leading-relaxed">
               Helping shape the story, presentation, and visual communication of FitPrint.
             </p>

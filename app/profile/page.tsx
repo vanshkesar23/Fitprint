@@ -178,7 +178,7 @@ export default function ProfilePage() {
                     isActive
                       ? { background: 'rgba(0,71,255,0.25)', border: '1px solid #2F5BFF', color: '#FFF' }
                       : isDone
-                      ? { background: 'rgba(198,244,50,0.1)', border: '1px solid rgba(198,244,50,0.3)', color: '#C6F432' }
+                      ? { background: 'rgba(255,107,53,0.1)', border: '1px solid rgba(255,107,53,0.3)', color: '#FF6B35' }
                       : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.3)' }
                   }
                 >

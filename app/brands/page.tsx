@@ -24,8 +24,8 @@ import BrandAvatar from '@/components/BrandAvatar';
 function SizingBadge({ tendency }: { tendency: 'small' | 'true' | 'large' }) {
   const map = {
     small: { label: 'Runs Small', color: '#FF2D78', icon: TrendingDown },
-    true:  { label: 'True to Size', color: '#C6F432', icon: Minus },
-    large: { label: 'Runs Large', color: '#C6F432', icon: TrendingUp },
+    true:  { label: 'True to Size', color: '#FF6B35', icon: Minus },
+    large: { label: 'Runs Large', color: '#FF6B35', icon: TrendingUp },
   };
   const { label, color, icon: Icon } = map[tendency];
   return (

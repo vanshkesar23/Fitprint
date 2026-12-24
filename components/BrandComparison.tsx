@@ -5,11 +5,11 @@ import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
 
 const brands = [
-  { name: 'H&M',         abbr: 'H&M', size: 'M',  angle: 0,   color: '#C6F432', note: 'True to Size' },
+  { name: 'H&M',         abbr: 'H&M', size: 'M',  angle: 0,   color: '#FF6B35', note: 'True to Size' },
   { name: 'Zara',        abbr: 'ZR',  size: 'L',  angle: 72,  color: '#7FA32E', note: 'Runs Small' },
   { name: 'Uniqlo', abbr: 'UQ', size: 'M', angle: 144, color: '#7FA32E', note: 'Relaxed Fit' },
   { name: 'Nike', abbr: 'NK', size: 'L', angle: 216, color: '#2F5BFF', note: 'Athletic Fit' },
-  { name: 'Levi’s', abbr: 'LV', size: '32', angle: 288, color: '#C6F432', note: 'Denim Fit' },
+  { name: 'Levi’s', abbr: 'LV', size: '32', angle: 288, color: '#FF6B35', note: 'Denim Fit' },
 ];
 
 export default function BrandComparison() {
@@ -47,7 +47,7 @@ export default function BrandComparison() {
       [R * 0.35, R * 0.65, R, R * 1.25].forEach((r, i) => {
         ctx!.beginPath();
         ctx!.arc(cx, cy, r, 0, Math.PI * 2);
-        ctx!.strokeStyle = `rgba(198,244,50,${0.06 + i * 0.02})`;
+        ctx!.strokeStyle = `rgba(255,107,53,${0.06 + i * 0.02})`;
         ctx!.lineWidth = 1;
         ctx!.setLineDash([i % 2 ? 5 : 0, i % 2 ? 7 : 0]);
         ctx!.stroke();
@@ -60,7 +60,7 @@ export default function BrandComparison() {
         ctx!.beginPath();
         ctx!.moveTo(cx, cy);
         ctx!.lineTo(cx + Math.cos(ar) * R * 1.25, cy + Math.sin(ar) * R * 1.25);
-        ctx!.strokeStyle = 'rgba(198,244,50,0.04)';
+        ctx!.strokeStyle = 'rgba(255,107,53,0.04)';
         ctx!.lineWidth = 1;
         ctx!.stroke();
       }
@@ -84,7 +84,7 @@ export default function BrandComparison() {
         // Connector beam
         const beamAlpha = 0.08 + Math.sin(t * 0.04 + i) * 0.04;
         const lg = ctx!.createLinearGradient(cx, cy, bx, by);
-        lg.addColorStop(0, `rgba(198,244,50,${beamAlpha * 4})`);
+        lg.addColorStop(0, `rgba(255,107,53,${beamAlpha * 4})`);
         lg.addColorStop(1, `rgba(${rgb},${beamAlpha})`);
         ctx!.beginPath(); ctx!.moveTo(cx, cy); ctx!.lineTo(bx, by);
         ctx!.strokeStyle = lg; ctx!.lineWidth = 1.5; ctx!.stroke();
@@ -147,14 +147,14 @@ export default function BrandComparison() {
         const rAlpha = Math.max(0, 0.18 - rOffset / 80 * 0.18);
         ctx!.beginPath();
         ctx!.arc(cx, cy, cR + rOffset, 0, Math.PI * 2);
-        ctx!.strokeStyle = `rgba(198,244,50,${rAlpha})`;
+        ctx!.strokeStyle = `rgba(255,107,53,${rAlpha})`;
         ctx!.lineWidth = 2;
         ctx!.stroke();
       });
 
       // Core glow
       const cg = ctx!.createRadialGradient(cx - 15, cy - 15, 0, cx, cy, cR * 2);
-      cg.addColorStop(0, 'rgba(198,244,50,0.6)');
+      cg.addColorStop(0, 'rgba(255,107,53,0.6)');
       cg.addColorStop(0.4, 'rgba(102,184,201,0.25)');
       cg.addColorStop(1, 'transparent');
       ctx!.fillStyle = cg;
@@ -162,13 +162,13 @@ export default function BrandComparison() {
 
       // Core disk gradient
       const coreDisk = ctx!.createRadialGradient(cx - cR * 0.35, cy - cR * 0.35, 0, cx, cy, cR);
-      coreDisk.addColorStop(0, 'rgba(198,244,50,0.9)');
+      coreDisk.addColorStop(0, 'rgba(255,107,53,0.9)');
       coreDisk.addColorStop(0.5, 'rgba(156,115,93,0.7)');
       coreDisk.addColorStop(1, 'rgba(102,184,201,0.4)');
       ctx!.beginPath(); ctx!.arc(cx, cy, cR, 0, Math.PI * 2);
       ctx!.fillStyle = coreDisk; ctx!.fill();
       ctx!.strokeStyle = 'rgba(245,239,232,0.9)'; ctx!.lineWidth = 1.5;
-      ctx!.shadowBlur = 20; ctx!.shadowColor = '#C6F432'; ctx!.stroke(); ctx!.shadowBlur = 0;
+      ctx!.shadowBlur = 20; ctx!.shadowColor = '#FF6B35'; ctx!.stroke(); ctx!.shadowBlur = 0;
 
       // Shimmer overlay
       const shimmer = ctx!.createLinearGradient(cx - cR, cy - cR, cx + cR, cy + cR * 0.6);
@@ -184,7 +184,7 @@ export default function BrandComparison() {
       ctx!.fillText('FitPrint', cx, cy - 11);
       ctx!.fillStyle = '#F6F4EE';
       ctx!.font = 'bold 18px "Space Grotesk",sans-serif';
-      ctx!.shadowBlur = 10; ctx!.shadowColor = '#C6F432';
+      ctx!.shadowBlur = 10; ctx!.shadowColor = '#FF6B35';
       ctx!.fillText('FIT', cx, cy + 8);
       ctx!.shadowBlur = 0;
 
@@ -221,8 +221,8 @@ export default function BrandComparison() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#C6F432]/30 bg-[#1D202C] text-[#C6F432] text-xs font-mono font-bold tracking-widest uppercase mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C6F432] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FF6B35]/30 bg-[#1D202C] text-[#FF6B35] text-xs font-mono font-bold tracking-widest uppercase mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
             FITPRINT SIZE GUIDE
           </div>
           <h2 className="font-display font-black text-5xl md:text-6xl text-[#F6F4EE] mb-4 uppercase">
@@ -269,7 +269,7 @@ export default function BrandComparison() {
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
                 className="glass-card rounded-2xl p-4 flex items-center justify-between group hover:-translate-y-0.5"
-                style={{ background: '#1D202C', borderColor: 'rgba(198, 244, 50, 0.2)' }}
+                style={{ background: '#1D202C', borderColor: 'rgba(255, 107, 53, 0.2)' }}
               >
                 <div className="flex items-center gap-3">
                   <div

@@ -47,11 +47,11 @@ export default function AuthFitIntelligenceVisual() {
 
     // ── ORBITING SIZE NODES (XS, S, M, L, XL) ──────────────────────────────
     const sizeNodes = [
-      { size: 'XS', angle: 0,   speed: 0.008, color: '#C6F432' },
-      { size: 'S',  angle: 72,  speed: 0.008, color: '#C6F432' },
+      { size: 'XS', angle: 0,   speed: 0.008, color: '#FF6B35' },
+      { size: 'S',  angle: 72,  speed: 0.008, color: '#FF6B35' },
       { size: 'M',  angle: 144, speed: 0.008, color: '#F6F4EE' },
-      { size: 'L',  angle: 216, speed: 0.008, color: '#C6F432' },
-      { size: 'XL', angle: 288, speed: 0.008, color: '#C6F432' },
+      { size: 'L',  angle: 216, speed: 0.008, color: '#FF6B35' },
+      { size: 'XL', angle: 288, speed: 0.008, color: '#FF6B35' },
     ];
 
     let time = 0;
@@ -74,7 +74,7 @@ export default function AuthFitIntelligenceVisual() {
 
       // ── 1. AMBIENT BACKDROP GLOW ──────────────────────────────────────────
       const bgGlow = ctx.createRadialGradient(cx, cy, 10, cx, cy, bodyScale * 1.5);
-      bgGlow.addColorStop(0, 'rgba(198, 244, 50, 0.12)');
+      bgGlow.addColorStop(0, 'rgba(255, 107, 53, 0.12)');
       bgGlow.addColorStop(0.5, 'rgba(156, 115, 93, 0.04)');
       bgGlow.addColorStop(1, 'transparent');
       ctx.fillStyle = bgGlow;
@@ -89,7 +89,7 @@ export default function AuthFitIntelligenceVisual() {
         ctx.rotate(time * (idx % 2 === 0 ? 0.3 : -0.2) + idx);
         ctx.scale(1, 0.38);
 
-        ctx.strokeStyle = `rgba(198, 244, 50, ${0.14 - idx * 0.03})`;
+        ctx.strokeStyle = `rgba(255, 107, 53, ${0.14 - idx * 0.03})`;
         ctx.lineWidth = 1.2;
         ctx.setLineDash([idx === 1 ? 6 : 12, 10]);
 
@@ -105,10 +105,10 @@ export default function AuthFitIntelligenceVisual() {
       ctx.translate(cx, cy);
       ctx.rotate(bodyRot);
 
-      ctx.strokeStyle = 'rgba(198, 244, 50, 0.55)';
+      ctx.strokeStyle = 'rgba(255, 107, 53, 0.55)';
       ctx.lineWidth = 1.8;
       ctx.shadowBlur = 12;
-      ctx.shadowColor = '#C6F432';
+      ctx.shadowColor = '#FF6B35';
 
       // Head
       ctx.beginPath();
@@ -168,8 +168,8 @@ export default function AuthFitIntelligenceVisual() {
 
       ctx.save();
       const scanGrad = ctx.createLinearGradient(0, currentScanY - 20, 0, currentScanY + 4);
-      scanGrad.addColorStop(0, 'rgba(198, 244, 50, 0)');
-      scanGrad.addColorStop(0.7, 'rgba(198, 244, 50, 0.35)');
+      scanGrad.addColorStop(0, 'rgba(255, 107, 53, 0)');
+      scanGrad.addColorStop(0.7, 'rgba(255, 107, 53, 0.35)');
       scanGrad.addColorStop(1, 'rgba(245, 239, 232, 0.9)');
 
       ctx.fillStyle = scanGrad;
@@ -179,7 +179,7 @@ export default function AuthFitIntelligenceVisual() {
       ctx.strokeStyle = '#F6F4EE';
       ctx.lineWidth = 1.5;
       ctx.shadowBlur = 10;
-      ctx.shadowColor = '#C6F432';
+      ctx.shadowColor = '#FF6B35';
       ctx.beginPath();
       ctx.moveTo(cx - bodyScale * 0.7, currentScanY);
       ctx.lineTo(cx + bodyScale * 0.7, currentScanY);
@@ -194,9 +194,9 @@ export default function AuthFitIntelligenceVisual() {
 
         // Glowing node dot
         ctx.save();
-        ctx.fillStyle = '#C6F432';
+        ctx.fillStyle = '#FF6B35';
         ctx.shadowBlur = 12 * pulse;
-        ctx.shadowColor = '#C6F432';
+        ctx.shadowColor = '#FF6B35';
         ctx.beginPath();
         ctx.arc(lx, ly, 4 * pulse, 0, Math.PI * 2);
         ctx.fill();
@@ -204,7 +204,7 @@ export default function AuthFitIntelligenceVisual() {
 
         // Connector line & label text
         ctx.save();
-        ctx.strokeStyle = 'rgba(198, 244, 50, 0.4)';
+        ctx.strokeStyle = 'rgba(255, 107, 53, 0.4)';
         ctx.lineWidth = 1;
         ctx.setLineDash([2, 4]);
 
@@ -216,13 +216,13 @@ export default function AuthFitIntelligenceVisual() {
 
         // Label box
         ctx.font = 'bold 10px "Space Grotesk", font-mono, sans-serif';
-        ctx.fillStyle = lm.side === 'center' ? '#C6F432' : '#F6F4EE';
+        ctx.fillStyle = lm.side === 'center' ? '#FF6B35' : '#F6F4EE';
         ctx.textAlign = lm.side === 'right' ? 'left' : lm.side === 'left' ? 'right' : 'center';
         ctx.textBaseline = 'middle';
 
         const textX = lm.side === 'right' ? lineEndX + 6 : lm.side === 'left' ? lineEndX - 6 : lx;
         ctx.shadowBlur = 8;
-        ctx.shadowColor = '#C6F432';
+        ctx.shadowColor = '#FF6B35';
         ctx.fillText(lm.label, textX, ly);
         ctx.restore();
       });
@@ -242,13 +242,13 @@ export default function AuthFitIntelligenceVisual() {
         ctx.translate(nx, ny);
 
         // Halo
-        ctx.fillStyle = `rgba(198, 244, 50, ${0.15 * zScale})`;
+        ctx.fillStyle = `rgba(255, 107, 53, ${0.15 * zScale})`;
         ctx.beginPath();
         ctx.arc(0, 0, 22 * zScale, 0, Math.PI * 2);
         ctx.fill();
 
         // Laser beam connection from body center to size node
-        ctx.strokeStyle = `rgba(198, 244, 50, ${0.15 * zScale})`;
+        ctx.strokeStyle = `rgba(255, 107, 53, ${0.15 * zScale})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, 0);

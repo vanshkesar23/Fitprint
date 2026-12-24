@@ -225,7 +225,7 @@ export default function FitAiAssistant() {
               initial={{ opacity: 0, x: 10 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 10 }}
-              className="px-3.5 py-1.5 rounded-full bg-[#191C27] border border-[#C6F432]/40 text-[#F6F4EE] font-mono text-xs font-semibold tracking-wider shadow-xl hidden sm:block pointer-events-none"
+              className="px-3.5 py-1.5 rounded-full bg-[#191C27] border border-[#FF6B35]/40 text-[#F6F4EE] font-mono text-xs font-semibold tracking-wider shadow-xl hidden sm:block pointer-events-none"
             >
               Ask FIT AI
             </motion.div>
@@ -236,7 +236,7 @@ export default function FitAiAssistant() {
         <button
           type="button"
           onClick={() => setIsOpen(v => !v)}
-          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-gradient-to-r from-[#C6F432] to-[#C6F432] border border-[#C6F432]"
+          className="relative flex items-center gap-2.5 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 cursor-pointer group hover:scale-105 active:scale-95 bg-gradient-to-r from-[#FF6B35] to-[#FF6B35] border border-[#FF6B35]"
         >
           <div className="relative w-5 h-5 flex items-center justify-center">
             <Sparkles className="w-4 h-4 text-[#12141C]" />
@@ -255,12 +255,12 @@ export default function FitAiAssistant() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 right-4 sm:right-6 z-[9999] w-[94vw] sm:w-[420px] h-[560px] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-[rgba(198,244,50,0.25)] bg-[#191C27] pointer-events-auto text-[#F6F4EE]"
+            className="fixed bottom-24 right-4 sm:right-6 z-[9999] w-[94vw] sm:w-[420px] h-[560px] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-[rgba(255,107,53,0.25)] bg-[#191C27] pointer-events-auto text-[#F6F4EE]"
           >
             {/* Header */}
-            <div className="p-4 border-b border-[rgba(198,244,50,0.2)] flex items-center justify-between bg-[#1D202C] text-[#F6F4EE]">
+            <div className="p-4 border-b border-[rgba(255,107,53,0.2)] flex items-center justify-between bg-[#1D202C] text-[#F6F4EE]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#C6F432] to-[#C6F432] flex items-center justify-center shadow-glow">
+                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#FF6B35] to-[#FF6B35] flex items-center justify-center shadow-glow">
                   <Bot className="w-5 h-5 text-[#12141C]" />
                 </div>
                 <div>
